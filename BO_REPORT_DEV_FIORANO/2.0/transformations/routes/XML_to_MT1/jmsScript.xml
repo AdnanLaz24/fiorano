@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xalan="http://xml.apache.org/xslt" xmlns:datetime="http://exslt.org/dates-and-times" xmlns:math="http://exslt.org/math" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:lxslt="http://xml.apache.org/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://xml.apache.org/xslt/java" xmlns:set="http://exslt.org/sets" exclude-result-prefixes="xalan java lxslt" xmlns:ns2="http://www.fiorano.com/fesb/activity/Text2XML1" xmlns:ns4="http://www.w3.org/2001/XMLSchema" xmlns:ns1="urn:swift:xsd:mtmsg.2020" xmlns:ns3="urn:swift:xsd:fin.940.2020" xmlns:MT2MX="http://xml.apache.org/xslt/java" xmlns:MTtoMX="http://xml.apache.org/xslt/java" xmlns:MX2MT="http://xml.apache.org/xslt/java" xmlns:MXToMT="http://xml.apache.org/xslt/java" xmlns:MXtoMT="http://xml.apache.org/xslt/java" xmlns:QueryGenerator="QueryGenerator" xmlns:dateConversion="dateConversion" xmlns:myext="myext" xmlns:strings="strings" extension-element-prefixes="datetime set math MT2MX MTtoMX MX2MT MXToMT MXtoMT QueryGenerator dateConversion myext strings">
+  <xsl:import href="GLOBAL_FUNCLET_PATH"></xsl:import>
+  <xsl:output method="xml" indent="yes" encoding="UTF-8" xalan:indent-amount="2" omit-xml-declaration="no"></xsl:output>
+  <xsl:variable name="document" select="/"></xsl:variable>
+  <xsl:variable name="document_OUT_PORT" select="document('OUT_PORT')"></xsl:variable>
+  <xsl:template match="/">
+    <Property>
+      <xsl:attribute name="name">
+        <xsl:value-of select="'FileName'"></xsl:value-of>
+      </xsl:attribute>
+      <xsl:variable name="if0">
+        <xsl:choose>
+          <xsl:when test="(java:_getBooleanProperty($_TIF_MESSAGE_, 'EDC') or java:_getBooleanProperty($_TIF_MESSAGE_, 'QRIS'))">
+            <xsl:variable name="var1">yyyy-MM-dd'T'HH:mm:ssX</xsl:variable>
+            <xsl:value-of select="concat(strings:extractSubstring(string(java:_getStringProperty($_TIF_MESSAGE_, 'FileName')),string('0'),string((string-length(java:_getStringProperty($_TIF_MESSAGE_, 'FileName')))-('12')),string('before')),$document_OUT_PORT/ns2:csv2MT/ns2:MT940/ns2:tag25,java:com.fiorano.xslt.functions.datetime.DateConverter.convertDate_v2($var1,'yyyyMMdd',datetime:dateTime()),'.txt')"></xsl:value-of>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:value-of select="java:_getStringProperty($_TIF_MESSAGE_, 'FileName')"></xsl:value-of>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:variable>
+      <xsl:value-of select="$if0"></xsl:value-of>
+    </Property>
+  </xsl:template>
+<!--The list of parameters defined by user-->
+  <xsl:param name="_TIF_MESSAGE_"></xsl:param>
+<!--The list of Extensions defined by user-->
+  <lxslt:component prefix="strings" functions="multiConcat">
+    <lxslt:script lang="javascript"><![CDATA[function multiConcat(ctx, delim){
+    var ipString = "";
+    if (ctx.length){
+	for (var i=0; i < ctx.getLength(); i++){
+  	    ctxN  = ctx.item(i);
+	    if (ctxN.nodeType == 1){
+	        ipString +=  _wander(ctxN, delim);
+	    }
+	    if (ctxN.nodeType == 2){
+	        ipString += ctxN.nodeValue;
+   	    }
+	}
+    }else{
+	return '';
+    }
+    return ipString.length>1 ? ipString.substring(delim.length) : ipString;
+}
+function   _wander(ctx, delim){
+	var retStr = "";
+	var nodelist = ctx.childNodes;
+	
+	for (var i=0; i < ctx.childNodes.length; i++){
+		
+		ctxN = nodelist.item(i);//ctx.childNodes[i];
+		
+		switch(ctxN.nodeType){
+			case 1:
+				retStr +=   _wander(ctxN);
+				break;
+			case 3:
+				retStr += delim +ctxN.nodeValue;
+				break;
+			default:
+				break;
+		}
+	}
+	return retStr;
+}]]></lxslt:script>
+  </lxslt:component>
+</xsl:stylesheet>

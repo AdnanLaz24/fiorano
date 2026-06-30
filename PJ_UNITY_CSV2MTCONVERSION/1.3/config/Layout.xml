@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ASCII"?>
+<layout>
+  <subflow name="FIORANO.ESTUDIO.ROOT_FLOW" x="0" y="0">
+    <service-instance name="FileReaderCSV" x="187" y="245"/>
+    <service-instance name="CSVtoXMLEDC" x="411" y="245"/>
+    <service-instance name="XMLtoMT940" x="778" y="250"/>
+    <service-instance name="FileWriterLocal" x="962" y="250"/>
+    <service-instance name="SMTPAlert" x="35" y="138"/>
+    <service-instance name="CSVtoXMLQRIS" x="398" y="316"/>
+    <service-instance name="XMLSplitter" x="612" y="248"/>
+    <service-instance name="SFTPPut" x="1123" y="247"/>
+    <service-instance name="ConfigCache" x="-286" y="243"/>
+    <service-instance name="SFTPGet1" x="52" y="239"/>
+    <service-instance name="ConfigSplit" x="-98" y="246"/>
+    <service-instance name="Timer" x="-542" y="231"/>
+    <service-instance name="ConfigReader" x="-542" y="147"/>
+    <service-instance name="ConfigtoXML" x="-382" y="147"/>
+    <service-instance name="Timer1" x="-110" y="349"/>
+    <service-instance name="SFTPGet" x="86" y="366"/>
+  </subflow>
+  <shortcut-routes/>
+</layout>

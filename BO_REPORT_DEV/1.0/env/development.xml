@@ -1,0 +1,1375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<target:target xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:target="http://fiorano.com/environment/1.0" xsi:schemaLocation="http://fiorano.com/environment/1.0 env.xsd">
+  <target:instance name="FileWriterLocal">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Arguments" type="java.lang.String"></target:property>
+      <target:property encrypt="false" name="FileWriterConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.filewriter.cci.FileWriterConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.filewriter.cci&quot;>
+    &lt;ns1:connectedToDiffMachine>true&lt;/ns1:connectedToDiffMachine>
+    &lt;ns1:relativeDirectory>/Fiorano/LOCAL/BO_Report/&lt;/ns1:relativeDirectory>
+    &lt;ns1:fileName>&lt;/ns1:fileName>
+    &lt;ns1:targetDirectory>RESULT&lt;/ns1:targetDirectory>
+    &lt;ns1:workingDirectory>WORK&lt;/ns1:workingDirectory>
+    &lt;ns1:errorDirectory>ERR&lt;/ns1:errorDirectory>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="File Encoding" type="java.lang.String">UTF-8</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="XMLtoMT940">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property configurationType="resource" encrypt="false" name="MessageSchema Directory Configuration" type="NamedObject">SwiftMTSchemaDirectory</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="SFTPPut">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property configurationType="resource" encrypt="false" name="FTPConnectionConfiguration" type="NamedObject">SFTP_BO_REPORT</target:property>
+      <target:property configurationType="component" encrypt="false" name="FTPPutTargetConfiguration" type="NamedObject">SFTP_BO_Report_Process</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLOVO">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigCache">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="ConfigReader">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Action" type="java.lang.String">NO_ACTION</target:property>
+      <target:property configurationType="component" encrypt="false" name="FileReaderConfiguration" type="NamedObject">SFTP_CONFIG_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="Pre Processing Arguments" type="java.lang.String"></target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="Timer">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="CSVtoXMLTOKOPEDIA1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLXL1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLASTRA2">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLASWATA1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLBIZNET2">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLBPJSTK">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="FileReaderCSV">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Action" type="java.lang.String">MOVE</target:property>
+      <target:property configurationType="component" encrypt="false" name="FileReaderConfiguration" type="NamedObject">FILEREADER_BO_Report</target:property>
+      <target:property encrypt="false" name="Pre Processing Arguments" type="java.lang.String"></target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">\Fiorano\LOCAL\BO_Report\BACKUP</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLDINAMIKA">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLDOKU">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLGODREJ">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLGOJEK">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLMAP">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLMONETA">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLOTSUKA">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PostingDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ValueDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;BranchCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionCode&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNum&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReffNumb&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Amount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDesc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CustomerRef&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;OpeningBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CloseBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AvailBal&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ReportDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigtoXML1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&amp;gt;
+
+&amp;lt;!DOCTYPE FileLayout
+  PUBLIC &quot;-//Fiorano Software Technologies Pvt. Ltd.//DTD FileSchema 1.0//EN&quot;
+  &quot;fileschema_1_0.dtd&quot;&amp;gt;
+&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;EmptySchema&quot;&amp;gt;
+
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0d0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+         &amp;lt;DefaultFieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/DefaultFieldDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+
+      &amp;lt;Record xmlType=&quot;Element&quot;
+              minOccurs=&quot;-1&quot;
+              maxOccurs=&quot;-1&quot;
+              parsingType=&quot;DELIMITED&quot;
+              childCount=&quot;0&quot;
+              name=&quot;Config&quot;&amp;gt;
+
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+
+		&amp;lt;Field name=&quot;host&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+		&amp;lt;Field name=&quot;port&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;int&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;username&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;password&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;privatekeytype&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;privatekeypath&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;privatekeypassword&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;path&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;localpath&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;source&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;protocol&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field name=&quot;clientauthenticationtype&quot; wrapcharacter=&quot;22&quot;&amp;gt;
+               &amp;lt;DataType&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+         &amp;lt;/RecordContent&amp;gt;
+
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;
+&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigCache1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="ConfigtoXML2">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&amp;gt;
+
+&amp;lt;!DOCTYPE FileLayout
+  PUBLIC &quot;-//Fiorano Software Technologies Pvt. Ltd.//DTD FileSchema 1.0//EN&quot; &quot;fileschema_1_0.dtd&quot;&amp;gt;
+&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;EmptySchema&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;1&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0d0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+         &amp;lt;DefaultFieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/DefaultFieldDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;2c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;
+                   startPosition=&quot;1&quot;
+                   endPosition=&quot;1&quot;
+                   wrapcharacter=&quot;22&quot;
+                   trimspaces=&quot;None&quot;
+                   alignment=&quot;LEFT&quot;
+                   mapIfNull=&quot;NO&quot;
+                   name=&quot;code&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field xmlType=&quot;Element&quot;
+                   startPosition=&quot;1&quot;
+                   endPosition=&quot;1&quot;
+                   wrapcharacter=&quot;22&quot;
+                   trimspaces=&quot;None&quot;
+                   alignment=&quot;LEFT&quot;
+                   mapIfNull=&quot;NO&quot;
+                   name=&quot;desc&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+
+            &amp;lt;Field xmlType=&quot;Element&quot;
+                   startPosition=&quot;1&quot;
+                   endPosition=&quot;1&quot;
+                   wrapcharacter=&quot;22&quot;
+                   trimspaces=&quot;None&quot;
+                   alignment=&quot;LEFT&quot;
+                   mapIfNull=&quot;NO&quot;
+                   name=&quot;trx_code&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;
+&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="SFTPGet1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FTPGetTargetConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.ftp.model.FTPGetTargetConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.ftp.model&quot;>
+    &lt;ns1:targetDirectory>CSV&lt;/ns1:targetDirectory>
+    &lt;ns1:useTempTargetDirectory>true&lt;/ns1:useTempTargetDirectory>
+    &lt;ns1:tempTargetDirectory>TEMP&lt;/ns1:tempTargetDirectory>
+    &lt;ns1:actionIfSameFileExists>RENAME&lt;/ns1:actionIfSameFileExists>
+    &lt;ns1:appendDateTimeFormatPostfix>MMddyy&lt;/ns1:appendDateTimeFormatPostfix>
+    &lt;ns1:appendCounter>true&lt;/ns1:appendCounter>
+    &lt;ns1:autoCreateTargetDir>true&lt;/ns1:autoCreateTargetDir>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Parent Directory(Local)" type="java.lang.String">/Fiorano/LOCAL/BO_Report</target:property>
+      <target:property configurationType="resource" encrypt="false" name="FTPConnectionConfiguration" type="NamedObject">SFTP_BO_REPORT</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigSplit">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="XMLSplitter1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="SMTP1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="AuthenticationConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.services.common.security.AuthenticationConfiguration&quot; xmlns:ns2=&quot;uri:com.fiorano.services.common.jaxb.adapter&quot; xmlns:ns1=&quot;uri:com.fiorano.services.common.security&quot;>
+    &lt;ns1:passwordFromVault>false&lt;/ns1:passwordFromVault>
+    &lt;ns1:customPasswordEncryption>false&lt;/ns1:customPasswordEncryption>
+    &lt;ns1:authenticationRequired>true&lt;/ns1:authenticationRequired>
+    &lt;ns1:type>BASIC&lt;/ns1:type>
+    &lt;ns1:username>sph.notification@uat-danamon.co.id&lt;/ns1:username>
+    &lt;ns1:password>sJm6+l708UfRHWDXuzHXjw==&lt;/ns1:password>
+    &lt;ns1:tokenUrl>&lt;/ns1:tokenUrl>
+    &lt;ns1:additionalProperties/>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Connection Time Out" type="java.lang.Integer">-1</target:property>
+      <target:property encrypt="false" name="Email ID" type="java.lang.String">ayrton@fiorano.com</target:property>
+      <target:property encrypt="false" name="SMTPConnectionConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.smtp.spi.outbound.SMTPConnectionConfiguration&quot; xmlns:ns2=&quot;uri:com.fiorano.services.common.jaxb.adapter&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.smtp.spi.outbound&quot;>
+    &lt;ns1:mailServerName>10.195.52.2&lt;/ns1:mailServerName>
+    &lt;ns1:mailServerPort>25&lt;/ns1:mailServerPort>
+    &lt;ns1:useDefaultSession>false&lt;/ns1:useDefaultSession>
+    &lt;ns1:connectionProperties/>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Time Out" type="java.lang.Integer">-1</target:property>
+      <target:property encrypt="false" name="Protocol" type="java.lang.String">SMTP</target:property>
+    </target:configuration-properties>
+  </target:instance>
+</target:target>

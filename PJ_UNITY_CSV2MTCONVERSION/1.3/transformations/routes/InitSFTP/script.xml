@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xalan="http://xml.apache.org/xslt" xmlns:datetime="http://exslt.org/dates-and-times" xmlns:math="http://exslt.org/math" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:lxslt="http://xml.apache.org/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://xml.apache.org/xslt/java" xmlns:set="http://exslt.org/sets" exclude-result-prefixes="xalan java lxslt" xmlns:ns2="http://www.fiorano.com/SOA/bc/cache" xmlns:ns4="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://www.fiorano.com/fesb/activity/FTPGet1/Request" xmlns:MT2MX="http://xml.apache.org/xslt/java" xmlns:MTtoMX="http://xml.apache.org/xslt/java" xmlns:MTtoMXUtil="http://xml.apache.org/xslt/java" xmlns:MX2MT="http://xml.apache.org/xslt/java" xmlns:MXToMT="http://xml.apache.org/xslt/java" xmlns:MXtoMT="http://xml.apache.org/xslt/java" xmlns:New="http://xml.apache.org/xslt/java" xmlns:QueryGenerator="QueryGenerator" xmlns:dateConversion="dateConversion" xmlns:myext="myext" xmlns:mytime="mytime" xmlns:nurext="nurext" xmlns:strings="strings" extension-element-prefixes="datetime set math MT2MX MTtoMX MTtoMXUtil MX2MT MXToMT MXtoMT New QueryGenerator dateConversion myext mytime nurext strings">
+  <xsl:import href="GLOBAL_FUNCLET_PATH"></xsl:import>
+  <xsl:output method="xml" indent="yes" encoding="UTF-8" xalan:indent-amount="2" omit-xml-declaration="no"></xsl:output>
+  <xsl:variable name="document" select="/"></xsl:variable>
+  <xsl:variable name="document_OUT_PORT" select="document('OUT_PORT')"></xsl:variable>
+  <xsl:template match="/">
+    <ns1:FTPRequest>
+      <ConnectionFactorySettings>
+        <ConnectionProperties>
+          <Protocol>
+            <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:Protocol"></xsl:value-of>
+          </Protocol>
+          <RemoteHost>
+            <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:RemoteHost"></xsl:value-of>
+          </RemoteHost>
+          <Port>
+            <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:Port"></xsl:value-of>
+          </Port>
+          <SFTPProperties>
+            <ClientAuthenticationtype>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:ClientAuthenticationtype"></xsl:value-of>
+            </ClientAuthenticationtype>
+            <Login>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:Login"></xsl:value-of>
+            </Login>
+            <Password>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:Password"></xsl:value-of>
+            </Password>
+            <PrivateKeyFile>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:PrivateKeyFile"></xsl:value-of>
+            </PrivateKeyFile>
+            <KeyType>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:KeyType"></xsl:value-of>
+            </KeyType>
+            <KeyFilePassword>
+              <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:KeyFilePassword"></xsl:value-of>
+            </KeyFilePassword>
+          </SFTPProperties>
+        </ConnectionProperties>
+        <AdvancedProperties>
+          <Timeout>
+            <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:Timeout"></xsl:value-of>
+          </Timeout>
+        </AdvancedProperties>
+      </ConnectionFactorySettings>
+      <LocalDirectory>
+        <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:LocalDirectory"></xsl:value-of>
+      </LocalDirectory>
+      <RemoteDirectory>
+        <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:RemoteDirectory"></xsl:value-of>
+      </RemoteDirectory>
+      <FilePattern>
+        <xsl:value-of select="$document_OUT_PORT/ns2:Data/ns2:FilePattern"></xsl:value-of>
+      </FilePattern>
+    </ns1:FTPRequest>
+  </xsl:template>
+</xsl:stylesheet>

@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mappermodel:MapperProject xmlns:mappermodel="http://www.fiorano.com/tools/mapper/mappermodel" convertor="nameIndexed" version="3.0.2">
+  <mappermodel:Comments>Key in relevant comments</mappermodel:Comments>
+  <mappermodel:InputStructure>
+    <mappermodel:Structure duplicates="" filePath="BO_REPORT_DEV.xsd" mime="XSD" name="Application-Context" rootName="Context"/>
+    <mappermodel:Structure duplicates="" filePath="OUT_PORT4.xsd" mime="XSD" name="OUT_PORT" rootName="{http://www.fiorano.com/SOA/bc/cache}Data"/>
+  </mappermodel:InputStructure>
+  <mappermodel:OutputStructure>
+    <mappermodel:Structure duplicates="" filePath="BO_REPORT_DEV.xsd" mime="XSD" name="Application-Context" rootName="Context"/>
+  </mappermodel:OutputStructure>
+  <mappermodel:Mappings>
+    <mappermodel:GraphModel inputPins="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" outputNode="Application-Context:0,Context:0" x="1708" y="1028">
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1380" y="30">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SFTPGet_Remote" type="22" x="1092" y="7">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SFTPPut_Remote" type="22" x="1112" y="127">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="1065" y="66">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="|" type="22" x="805" y="141">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="408" y="32">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:RemoteDirectory>" type="22" x="49" y="82">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="585" y="88">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:RemoteDirectory>" type="22" x="45" y="120">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="1075" y="179">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1392" y="137">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="getText" type="154" x="21" y="5">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="|" type="22" x="808" y="292">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="1080" y="406">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SFTPPut_Local" type="22" x="1117" y="354">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1397" y="364">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SFTPGet_Local" type="22" x="1097" y="234">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1385" y="257">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="1070" y="293">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:LocalDirectory>" type="22" x="47" y="266">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="410" y="178">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="587" y="234">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:LocalDirectory>" type="22" x="51" y="228">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1397" y="465">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="591" y="410">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="414" y="354">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:KeyType>" type="22" x="65" y="426">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:KeyType>" type="22" x="55" y="380">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="FromClient" type="22" x="1134" y="449">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1393" y="524">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="PrivateKeyPaswword" type="22" x="1139" y="501">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:KeyFilePassword>" type="22" x="57" y="559">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="597" y="527">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:KeyFilePassword>" type="22" x="61" y="521">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="420" y="471">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="Host" type="22" x="1136" y="608">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:RemoteHost>" type="22" x="58" y="628">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:RemoteHost>" type="22" x="54" y="666">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="417" y="578">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="594" y="634">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1390" y="631">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="Port" type="22" x="1119" y="738">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="400" y="708">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1373" y="761">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="597" y="766">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:Port>" type="22" x="37" y="796">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:Port>" type="22" x="41" y="758">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="403" y="827">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="598" y="887">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="Login" type="22" x="1122" y="857">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:Login>" type="22" x="44" y="877">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:Login>" type="22" x="40" y="915">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1379" y="881">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="941" y="1032">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:FilePattern>" type="22" x="50" y="1010">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="PrivateKeyType" type="22" x="1128" y="990">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="409" y="960">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1385" y="1014">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:FilePattern>" type="22" x="46" y="1048">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label=" &lt;/tns:PrivateKeyFile>" type="22" x="59" y="1170">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="954" y="1154">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="PrivateKeyPath" type="22" x="1141" y="1112">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label=" &lt;tns:PrivateKeyFile>" type="22" x="63" y="1132">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1398" y="1136">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="422" y="1082">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:Protocol>" type="22" x="67" y="1301">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1406" y="1267">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="962" y="1285">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="Protocol" type="22" x="1149" y="1243">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="430" y="1213">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:Protocol>" type="22" x="71" y="1263">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="439" y="1351">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:Password>" type="22" x="76" y="1439">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:Password>" type="22" x="80" y="1401">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="Password" type="22" x="1158" y="1381">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1415" y="1405">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="971" y="1423">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;tns:ClientAuthenticationtype>" type="22" x="79" y="1548">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="&lt;/tns:ClientAuthenticationtype>" type="22" x="75" y="1586">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-After" type="24" x="438" y="1498">
+        <mappermodel:InputPins>str,after</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="SubString-Before" type="23" x="970" y="1570">
+        <mappermodel:InputPins>str,before</mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="ClientAuth" type="22" x="1157" y="1528">
+        <mappermodel:InputPins></mappermodel:InputPins>
+        <mappermodel:OutputPins>str</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:FunctionGraphNode label="setStringProperty" type="136" x="1398" y="1543">
+        <mappermodel:InputPins>name,value</mappermodel:InputPins>
+        <mappermodel:OutputPins>R</mappermodel:OutputPins>
+        <mappermodel:Properties/>
+      </mappermodel:FunctionGraphNode>
+      <mappermodel:Link inputID="1" inputIndex="0" outputID="2" outputIndex="0"/>
+      <mappermodel:Link inputID="1" inputIndex="1" outputID="4" outputIndex="0"/>
+      <mappermodel:Link inputID="4" inputIndex="1" outputID="5" outputIndex="0"/>
+      <mappermodel:Link inputID="6" inputIndex="1" outputID="7" outputIndex="0"/>
+      <mappermodel:Link inputID="8" inputIndex="0" outputID="6" outputIndex="0"/>
+      <mappermodel:Link inputID="8" inputIndex="1" outputID="9" outputIndex="0"/>
+      <mappermodel:Link inputID="4" inputIndex="0" outputID="8" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="0" outputID="1" outputIndex="0"/>
+      <mappermodel:Link inputID="11" inputIndex="0" outputID="3" outputIndex="0"/>
+      <mappermodel:Link inputID="11" inputIndex="1" outputID="10" outputIndex="0"/>
+      <mappermodel:Link inputID="10" inputIndex="1" outputID="5" outputIndex="0"/>
+      <mappermodel:Link inputID="10" inputIndex="0" outputID="8" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="1" outputID="11" outputIndex="0"/>
+      <mappermodel:Link inputID="6" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="18" inputIndex="0" outputID="17" outputIndex="0"/>
+      <mappermodel:Link inputID="18" inputIndex="1" outputID="19" outputIndex="0"/>
+      <mappermodel:Link inputID="19" inputIndex="1" outputID="13" outputIndex="0"/>
+      <mappermodel:Link inputID="16" inputIndex="0" outputID="15" outputIndex="0"/>
+      <mappermodel:Link inputID="16" inputIndex="1" outputID="14" outputIndex="0"/>
+      <mappermodel:Link inputID="14" inputIndex="1" outputID="13" outputIndex="0"/>
+      <mappermodel:Link inputID="21" inputIndex="1" outputID="23" outputIndex="0"/>
+      <mappermodel:Link inputID="22" inputIndex="0" outputID="21" outputIndex="0"/>
+      <mappermodel:Link inputID="22" inputIndex="1" outputID="20" outputIndex="0"/>
+      <mappermodel:Link inputID="21" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="19" inputIndex="0" outputID="22" outputIndex="0"/>
+      <mappermodel:Link inputID="14" inputIndex="0" outputID="22" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="2" outputID="18" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="3" outputID="16" outputIndex="0"/>
+      <mappermodel:Link inputID="26" inputIndex="1" outputID="28" outputIndex="0"/>
+      <mappermodel:Link inputID="25" inputIndex="0" outputID="26" outputIndex="0"/>
+      <mappermodel:Link inputID="25" inputIndex="1" outputID="27" outputIndex="0"/>
+      <mappermodel:Link inputID="24" inputIndex="0" outputID="29" outputIndex="0"/>
+      <mappermodel:Link inputID="24" inputIndex="1" outputID="25" outputIndex="0"/>
+      <mappermodel:Link inputID="30" inputIndex="0" outputID="31" outputIndex="0"/>
+      <mappermodel:Link inputID="35" inputIndex="1" outputID="34" outputIndex="0"/>
+      <mappermodel:Link inputID="33" inputIndex="0" outputID="35" outputIndex="0"/>
+      <mappermodel:Link inputID="33" inputIndex="1" outputID="32" outputIndex="0"/>
+      <mappermodel:Link inputID="30" inputIndex="1" outputID="33" outputIndex="0"/>
+      <mappermodel:Link inputID="26" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="35" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="41" inputIndex="0" outputID="36" outputIndex="0"/>
+      <mappermodel:Link inputID="39" inputIndex="1" outputID="37" outputIndex="0"/>
+      <mappermodel:Link inputID="40" inputIndex="0" outputID="39" outputIndex="0"/>
+      <mappermodel:Link inputID="40" inputIndex="1" outputID="38" outputIndex="0"/>
+      <mappermodel:Link inputID="41" inputIndex="1" outputID="40" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="5" outputID="41" outputIndex="0"/>
+      <mappermodel:Link inputID="44" inputIndex="0" outputID="42" outputIndex="0"/>
+      <mappermodel:Link inputID="43" inputIndex="1" outputID="47" outputIndex="0"/>
+      <mappermodel:Link inputID="45" inputIndex="0" outputID="43" outputIndex="0"/>
+      <mappermodel:Link inputID="45" inputIndex="1" outputID="46" outputIndex="0"/>
+      <mappermodel:Link inputID="44" inputIndex="1" outputID="45" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="6" outputID="44" outputIndex="0"/>
+      <mappermodel:Link inputID="53" inputIndex="0" outputID="50" outputIndex="0"/>
+      <mappermodel:Link inputID="48" inputIndex="1" outputID="51" outputIndex="0"/>
+      <mappermodel:Link inputID="49" inputIndex="0" outputID="48" outputIndex="0"/>
+      <mappermodel:Link inputID="49" inputIndex="1" outputID="52" outputIndex="0"/>
+      <mappermodel:Link inputID="53" inputIndex="1" outputID="49" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="7" outputID="53" outputIndex="0"/>
+      <mappermodel:Link inputID="58" inputIndex="0" outputID="56" outputIndex="0"/>
+      <mappermodel:Link inputID="57" inputIndex="1" outputID="55" outputIndex="0"/>
+      <mappermodel:Link inputID="54" inputIndex="0" outputID="57" outputIndex="0"/>
+      <mappermodel:Link inputID="54" inputIndex="1" outputID="59" outputIndex="0"/>
+      <mappermodel:Link inputID="58" inputIndex="1" outputID="54" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="8" outputID="58" outputIndex="0"/>
+      <mappermodel:Link inputID="39" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="43" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="48" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="57" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="64" inputIndex="0" outputID="62" outputIndex="0"/>
+      <mappermodel:Link inputID="65" inputIndex="1" outputID="63" outputIndex="0"/>
+      <mappermodel:Link inputID="61" inputIndex="0" outputID="65" outputIndex="0"/>
+      <mappermodel:Link inputID="61" inputIndex="1" outputID="60" outputIndex="0"/>
+      <mappermodel:Link inputID="64" inputIndex="1" outputID="61" outputIndex="0"/>
+      <mappermodel:Link inputID="67" inputIndex="0" outputID="69" outputIndex="0"/>
+      <mappermodel:Link inputID="70" inputIndex="1" outputID="71" outputIndex="0"/>
+      <mappermodel:Link inputID="68" inputIndex="0" outputID="70" outputIndex="0"/>
+      <mappermodel:Link inputID="68" inputIndex="1" outputID="66" outputIndex="0"/>
+      <mappermodel:Link inputID="67" inputIndex="1" outputID="68" outputIndex="0"/>
+      <mappermodel:Link inputID="76" inputIndex="0" outputID="75" outputIndex="0"/>
+      <mappermodel:Link inputID="72" inputIndex="1" outputID="74" outputIndex="0"/>
+      <mappermodel:Link inputID="77" inputIndex="0" outputID="72" outputIndex="0"/>
+      <mappermodel:Link inputID="77" inputIndex="1" outputID="73" outputIndex="0"/>
+      <mappermodel:Link inputID="76" inputIndex="1" outputID="77" outputIndex="0"/>
+      <mappermodel:Link inputID="83" inputIndex="0" outputID="82" outputIndex="0"/>
+      <mappermodel:Link inputID="80" inputIndex="1" outputID="78" outputIndex="0"/>
+      <mappermodel:Link inputID="81" inputIndex="0" outputID="80" outputIndex="0"/>
+      <mappermodel:Link inputID="81" inputIndex="1" outputID="79" outputIndex="0"/>
+      <mappermodel:Link inputID="83" inputIndex="1" outputID="81" outputIndex="0"/>
+      <mappermodel:Link inputID="65" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="70" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="72" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="80" inputIndex="0" outputID="12" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="9" outputID="64" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="10" outputID="67" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="11" outputID="76" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="12" outputID="83" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="4" outputID="30" outputIndex="0"/>
+      <mappermodel:Link inputID="0" inputIndex="13" outputID="24" outputIndex="0"/>
+    </mappermodel:GraphModel>
+  </mappermodel:Mappings>
+  <mappermodel:Extensions/>
+</mappermodel:MapperProject>

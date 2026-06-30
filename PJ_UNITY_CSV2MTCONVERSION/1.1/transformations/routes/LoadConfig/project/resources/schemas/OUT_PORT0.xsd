@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="http://www.fiorano.com/fesb/activity/ConfigtoXML" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/ConfigtoXML">
+   <xsd:element name="SourceConfiguration">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="MT940">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="RemoteHost" type="xsd:string"/>
+                     <xsd:element name="KeyType" type="xsd:string"/>
+                     <xsd:element name="LocalDirectory" type="xsd:string"/>
+                     <xsd:element name="KeyFilePassword" type="xsd:string"/>
+                     <xsd:element name="RemoteDirectory" type="xsd:string"/>
+                     <xsd:element name="Timeout" type="xsd:string"/>
+                     <xsd:element name="Login" type="xsd:string"/>
+                     <xsd:element name="Port" type="xsd:string"/>
+                     <xsd:element name="Password" type="xsd:string"/>
+                     <xsd:element name="Protocol" type="xsd:string"/>
+                     <xsd:element name="ClientAuthenticationtype" type="xsd:string"/>
+                     <xsd:element name="FilePattern" type="xsd:string"/>
+                     <xsd:element name="PrivateKeyFile" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>

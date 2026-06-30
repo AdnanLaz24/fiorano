@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.fiorano.com/fesb/activity/SFTPPut/Request"  xmlns="http://www.fiorano.com/fesb/activity/SFTPPut/Request">
+    <xsd:element name="FTPRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element minOccurs="0" name="ConnectionFactorySettings">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element minOccurs="0" name="ConnectionProperties">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element minOccurs="0" name="Protocol">
+                                <xsd:simpleType>
+                                    <xsd:restriction base="xsd:string">
+                                        <xsd:enumeration value="FTP"/>
+                                        <xsd:enumeration value="SFTP"/>
+                                        <xsd:enumeration value="FTPS"/>
+                                    </xsd:restriction>
+                                </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="RemoteHost" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="Port" type="xsd:int"/>
+                            <xsd:choice>
+                                <xsd:element minOccurs="0" name="FTPProperties">
+                                    <xsd:complexType>
+                                        <xsd:sequence>
+                                            <xsd:element minOccurs="0" name="Login" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                                        </xsd:sequence>
+                                    </xsd:complexType>
+                                </xsd:element>
+                                <xsd:element minOccurs="0" name="SFTPProperties">
+                                    <xsd:complexType>
+                                        <xsd:sequence>
+                                            <xsd:element minOccurs="0" name="ClientAuthenticationtype">
+                                                <xsd:simpleType>
+                                                    <xsd:restriction base="xsd:string">
+                                                        <xsd:enumeration value="Password"/>
+                                                        <xsd:enumeration value="Private Key"/>
+                                                        <xsd:enumeration value="Both"/>
+                                                    </xsd:restriction>
+                                                </xsd:simpleType>
+                                            </xsd:element>
+                                            <xsd:element minOccurs="0" name="Login" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="PrivateKeyFile" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="KeyType">
+                                                <xsd:simpleType>
+                                                    <xsd:restriction base="xsd:string">
+                                                        <xsd:enumeration value="DSA"/>
+                                                        <xsd:enumeration value="RSA"/>
+                                                    </xsd:restriction>
+                                                </xsd:simpleType>
+                                            </xsd:element>
+                                            <xsd:element minOccurs="0" name="KeyFilePassword" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="VerifyHostKey" type="xsd:boolean"/>
+                                        </xsd:sequence>
+                                    </xsd:complexType>
+                                </xsd:element>
+                                <xsd:element minOccurs="0" name="FTPSProperties">
+                                    <xsd:complexType>
+                                        <xsd:sequence>
+                                            <xsd:element minOccurs="0" name="ClientAuthenticationtype">
+                                                <xsd:simpleType>
+                                                    <xsd:restriction base="xsd:string">
+                                                        <xsd:enumeration value="Password"/>
+                                                        <xsd:enumeration value="Password and KeyStore"/>
+                                                    </xsd:restriction>
+                                                </xsd:simpleType>
+                                            </xsd:element>
+                                            <xsd:element minOccurs="0" name="Login" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="UseImplicitFTPS" type="xsd:boolean"/>
+                                            <xsd:element minOccurs="0" name="KeyStoreFile" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="KeyStorePassword" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="KeyStoreAlias" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="PrivateKeyPassword" type="xsd:string"/>
+                                            <xsd:element minOccurs="0" name="VerifyHostKey" type="xsd:boolean"/>
+                                        </xsd:sequence>
+                                    </xsd:complexType>
+                                </xsd:element>
+                            </xsd:choice>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="AdvancedProperties">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element minOccurs="0" name="Timeout" type="xsd:int"/>
+                            <xsd:element minOccurs="0" name="CurrentDir" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="ConnectMode">
+                                <xsd:simpleType>
+                                    <xsd:restriction base="xsd:string">
+                                        <xsd:enumeration value="Active"/>
+                                        <xsd:enumeration value="Passive"/>
+                                    </xsd:restriction>
+                                </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="TransferType">
+                                <xsd:simpleType>
+                                    <xsd:restriction base="xsd:string">
+                                        <xsd:enumeration value="Ascii"/>
+                                        <xsd:enumeration value="Binary"/>
+                                    </xsd:restriction>
+                                </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="FileExtensionsTobeFiltered" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="DebugResponses" type="xsd:boolean"/>
+                            <xsd:element minOccurs="0" name="SiteCommandParameters" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="ParsingFormatForDirectoryPath">
+                                <xsd:complexType>
+                                    <xsd:simpleContent>
+                                        <xsd:extension base="xsd:string">
+                                            <xsd:attribute name="Enable" type="xsd:boolean"/>
+                                        </xsd:extension>
+                                    </xsd:simpleContent>
+                                </xsd:complexType>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="SSLSettings">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element minOccurs="0" name="AcceptServerCertificate" type="xsd:boolean"/>
+                            <xsd:element minOccurs="0" name="IgnoreHostnameMismatch" type="xsd:boolean"/>
+                            <xsd:element minOccurs="0" name="TrustStoreLocation" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="TrustStorePassword" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="KeyStoreLocation" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="KeyStorePassword" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="KeyStoreType" type="xsd:string"/>
+                            <xsd:element default="JKS" minOccurs="0" name="TrustStoreType" type="xsd:string"/>
+                            <xsd:element default="JKS" minOccurs="0" name="TrustManagerFactoryType" type="xsd:string"/>
+                            <xsd:element default="SunX509" minOccurs="0" name="KeyManagerFactoryType" type="xsd:string"/>
+                            <xsd:element default="SunX509" minOccurs="0" name="SecurityProviderClass" type="xsd:string"/>
+                            <xsd:element default="com.sun.net.ssl.internal.ssl.Provider" minOccurs="0" name="SecurityProptocol" type="xsd:string"/>
+                            <xsd:element default="TLS" minOccurs="0" name="KeyStoreClientKey" type="xsd:string"/>
+                        </xsd:sequence>
+                        <xsd:attribute name="EnableSSL" type="xsd:boolean" use="required"/>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ProxySettings">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element minOccurs="0" name="ProxyAddress" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="ProxyPort" type="xsd:int"/>
+                            <xsd:element minOccurs="0" name="Username" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                            <xsd:element minOccurs="0" name="UseSocksProxy" type="xsd:boolean"/>
+                        </xsd:sequence>
+                        <xsd:attribute name="UseProxyServer" type="xsd:boolean" use="required"/>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+                <xsd:element name="LocalPath" type="xsd:string"/>
+                <xsd:element name="RemoteDirectory" minOccurs="0" maxOccurs="1" type="xsd:string"/>            
+                <xsd:element name="RemoteFile" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+                <xsd:element name="Append" minOccurs="0" maxOccurs="1">
+                    <xsd:complexType>
+                        <xsd:attribute name="value">
+                            <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                    <xsd:enumeration value="true"/>
+                                    <xsd:enumeration value="false"/>
+                                </xsd:restriction>
+                            </xsd:simpleType>
+                        </xsd:attribute>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element name="TransferType" minOccurs="0" maxOccurs="1">
+                    <xsd:complexType>
+                        <xsd:attribute name="value">
+                            <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                    <xsd:enumeration value="Ascii"/>
+                                    <xsd:enumeration value="Binary"/>
+                                </xsd:restriction>
+                            </xsd:simpleType>
+                        </xsd:attribute>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>

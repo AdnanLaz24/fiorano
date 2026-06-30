@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ASCII"?>
+<layout>
+  <subflow name="FIORANO.ESTUDIO.ROOT_FLOW" x="0" y="0">
+    <service-instance name="TextSplitter1" x="317" y="261"/>
+    <service-instance name="Text2XML1" x="520" y="238"/>
+    <service-instance name="Aggregator1" x="721" y="249"/>
+    <service-instance name="XMLSplitter1" x="892" y="241"/>
+  </subflow>
+  <shortcut-routes/>
+</layout>

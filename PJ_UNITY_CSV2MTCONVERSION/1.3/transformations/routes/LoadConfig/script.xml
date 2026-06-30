@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xalan="http://xml.apache.org/xslt" xmlns:datetime="http://exslt.org/dates-and-times" xmlns:math="http://exslt.org/math" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:lxslt="http://xml.apache.org/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://xml.apache.org/xslt/java" xmlns:set="http://exslt.org/sets" exclude-result-prefixes="xalan java lxslt" xmlns:ns1="http://www.fiorano.com/SOA/bc/cache" xmlns:ns4="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.fiorano.com/fesb/activity/ConfigtoXML" xmlns:MT2MX="http://xml.apache.org/xslt/java" xmlns:MTtoMX="http://xml.apache.org/xslt/java" xmlns:MTtoMXUtil="http://xml.apache.org/xslt/java" xmlns:MX2MT="http://xml.apache.org/xslt/java" xmlns:MXToMT="http://xml.apache.org/xslt/java" xmlns:MXtoMT="http://xml.apache.org/xslt/java" xmlns:New="http://xml.apache.org/xslt/java" xmlns:QueryGenerator="QueryGenerator" xmlns:dateConversion="dateConversion" xmlns:myext="myext" xmlns:mytime="mytime" xmlns:nurext="nurext" xmlns:strings="strings" extension-element-prefixes="datetime set math MT2MX MTtoMX MTtoMXUtil MX2MT MXToMT MXtoMT New QueryGenerator dateConversion myext mytime nurext strings">
+  <xsl:import href="GLOBAL_FUNCLET_PATH"></xsl:import>
+  <xsl:output method="xml" indent="yes" encoding="UTF-8" xalan:indent-amount="2" omit-xml-declaration="no"></xsl:output>
+  <xsl:variable name="document" select="/"></xsl:variable>
+  <xsl:variable name="document_OUT_PORT" select="document('OUT_PORT')"></xsl:variable>
+  <xsl:template match="/">
+    <ns1:Cache>
+      <xsl:for-each select="$document_OUT_PORT/ns2:SourceConfiguration/ns2:MT940">
+        <ns1:CacheEntry>
+          <ns1:Keys>
+            <ns1:RemoteHost>
+              <xsl:value-of select="./ns2:RemoteHost"></xsl:value-of>
+            </ns1:RemoteHost>
+          </ns1:Keys>
+          <ns1:Data>
+            <ns1:KeyType>
+              <xsl:value-of select="./ns2:KeyType"></xsl:value-of>
+            </ns1:KeyType>
+            <ns1:LocalDirectory>
+              <xsl:value-of select="./ns2:LocalDirectory"></xsl:value-of>
+            </ns1:LocalDirectory>
+            <ns1:KeyFilePassword>
+              <xsl:value-of select="./ns2:KeyFilePassword"></xsl:value-of>
+            </ns1:KeyFilePassword>
+            <ns1:RemoteDirectory>
+              <xsl:value-of select="./ns2:RemoteDirectory"></xsl:value-of>
+            </ns1:RemoteDirectory>
+            <ns1:Timeout>
+              <xsl:value-of select="./ns2:Timeout"></xsl:value-of>
+            </ns1:Timeout>
+            <ns1:Login>
+              <xsl:value-of select="./ns2:Login"></xsl:value-of>
+            </ns1:Login>
+            <ns1:Port>
+              <xsl:value-of select="./ns2:Port"></xsl:value-of>
+            </ns1:Port>
+            <ns1:Password>
+              <xsl:value-of select="./ns2:Password"></xsl:value-of>
+            </ns1:Password>
+            <ns1:ClientAuthenticationtype>
+              <xsl:value-of select="./ns2:ClientAuthenticationtype"></xsl:value-of>
+            </ns1:ClientAuthenticationtype>
+            <ns1:Protocol>
+              <xsl:value-of select="./ns2:Protocol"></xsl:value-of>
+            </ns1:Protocol>
+            <ns1:FilePattern>
+              <xsl:value-of select="./ns2:FilePattern"></xsl:value-of>
+            </ns1:FilePattern>
+            <ns1:Format>
+              <xsl:value-of select="./ns2:Format"></xsl:value-of>
+            </ns1:Format>
+            <ns1:PrivateKeyFile>
+              <xsl:value-of select="./ns2:PrivateKeyFile"></xsl:value-of>
+            </ns1:PrivateKeyFile>
+          </ns1:Data>
+        </ns1:CacheEntry>
+      </xsl:for-each>
+    </ns1:Cache>
+  </xsl:template>
+</xsl:stylesheet>

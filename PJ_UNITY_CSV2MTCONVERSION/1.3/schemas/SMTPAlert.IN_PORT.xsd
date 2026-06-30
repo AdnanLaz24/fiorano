@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://www.fiorano.com/fesb/activity/SMTP1/smtp/in" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.fiorano.com/fesb/activity/SMTP1/smtp/in">
+  <xsd:element name="Email">
+    <xsd:complexType>
+      <xsd:sequence>
+	  
+     <xsd:element minOccurs="0" name="ConnectionFactorySettings">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" name="SMTPServer">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element minOccurs="0" name="MailServerName" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="MailServerPort" type="xsd:int"/>
+                      <xsd:element minOccurs="0" name="UseDefaultSession" type="xsd:boolean"/>
+                     <xsd:element minOccurs="0" name="AdditionalProperties" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="AuthenticationDetails">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element minOccurs="0" name="AuthenticationRequired" type="xsd:boolean"/>
+                     <xsd:element minOccurs="0" name="LoginName" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="TimeOutSettings">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element minOccurs="0" name="ConnectionTimeOutForMaliServer" type="xsd:int"/>
+                     <xsd:element minOccurs="0" name="TimeOutForSendingMIMEMessage" type="xsd:int"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+			<xsd:element minOccurs="0" name="SSLSettings">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element minOccurs="0" name="TrustStoreLocation" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="TrustStorePassword" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="KeyStoreLocation" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="KeyStorePassword" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="KeyStoreType" type="xsd:string"/>
+                     <xsd:element default="JKS" minOccurs="0" name="TrustStoreType" type="xsd:string"/>
+                     <xsd:element default="JKS" minOccurs="0" name="TrustManagerFactoryType" type="xsd:string"/>
+                     <xsd:element default="SunX509" minOccurs="0" name="KeyManagerFactoryType" type="xsd:string"/>
+                     <xsd:element default="SunX509" minOccurs="0" name="SecurityProviderClass" type="xsd:string"/>
+                     <xsd:element default="com.sun.net.ssl.internal.ssl.Provider" minOccurs="0" name="SecurityProptocol" type="xsd:string"/>
+                     <xsd:element default="TLS" minOccurs="0" name="KeyStoreClientKey" type="xsd:string"/>
+                  </xsd:sequence>
+                  <xsd:attribute name="EnableSSL" type="xsd:boolean" use="required"/>
+               </xsd:complexType>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="ProxySettings">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element minOccurs="0" name="ProxyAddress" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="ProxyPort" type="xsd:int"/>
+                     <xsd:element minOccurs="0" name="Username" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                     <xsd:element minOccurs="0" name="UseSocksProxy" type="xsd:boolean"/>
+                  </xsd:sequence>
+                  <xsd:attribute name="UseProxyServer" type="xsd:boolean" use="required"/>
+               </xsd:complexType>
+            </xsd:element>
+             <xsd:element minOccurs="0" name="AS1Configuration">
+                 <xsd:complexType>
+                     <xsd:sequence>
+                         <xsd:element name="Encrypt" type="xsd:boolean"/>
+                         <xsd:element name="Sign" type="xsd:boolean"/>
+                         <xsd:element name="EncryptionConfiguration">
+                             <xsd:complexType>
+                                 <xsd:sequence>
+                                     <xsd:element name="EncryptionSource">
+                                         <xsd:complexType>
+                                             <xsd:choice>
+                                                 <xsd:element name="KeyStore" type="KeyStoreType"/>
+                                             </xsd:choice>
+                                             <xsd:attribute name="SourceType" type="xsd:string" use="optional" default="KEYSTORE"/>
+                                         </xsd:complexType>
+                                     </xsd:element>
+                                     <xsd:element name="Algorithm" type="xsd:string"/>
+                                 </xsd:sequence>
+                             </xsd:complexType>
+                         </xsd:element>
+                         <xsd:element name="SignatureConfiguration">
+                             <xsd:complexType>
+                                 <xsd:sequence>
+                                     <xsd:element name="EncryptionSource">
+                                         <xsd:complexType>
+                                             <xsd:choice>
+                                                 <xsd:element name="KeyStore" type="KeyStoreType"/>
+                                             </xsd:choice>
+                                             <xsd:attribute name="SourceType" type="xsd:string" use="optional" default="KEYSTORE"/>
+                                         </xsd:complexType>
+                                     </xsd:element>
+                                     <xsd:element name="Algorithm" type="xsd:string"/>
+                                 </xsd:sequence>
+                             </xsd:complexType>
+                         </xsd:element>
+                         <xsd:element name="MDNConfiguration">
+                             <xsd:complexType>
+                                 <xsd:sequence>
+                                     <xsd:element name="RequestReceipt">
+                                         <xsd:simpleType>
+                                             <xsd:restriction base="xsd:string">
+                                                 <xsd:enumeration value="UNSIGNED"/>
+                                                 <xsd:enumeration value="SIGNED"/>
+                                             </xsd:restriction>
+                                         </xsd:simpleType>
+                                     </xsd:element>
+                                 </xsd:sequence>
+                             </xsd:complexType>
+                         </xsd:element>
+                     </xsd:sequence>
+                     <xsd:attribute name="EnableAS1Configuration" type="xsd:boolean" use="required"/>
+                 </xsd:complexType>
+             </xsd:element>
+
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+        <xsd:element name="To" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+                <xsd:documentation>Comma separated sequence of email addresses of the recipient(s)</xsd:documentation>
+            </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="From" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element>
+        <xsd:element name="CC" type="xsd:string" minOccurs="0"></xsd:element>
+        <xsd:element name="BCC" type="xsd:string" minOccurs="0"></xsd:element>
+        <xsd:element name="ReplyTo" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element>
+          <xsd:choice>
+              <xsd:element name="DispositionNotificationTo" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+              <xsd:element name="ReturnReceipt" type="xsd:boolean" minOccurs="0" maxOccurs="1"/>
+          </xsd:choice>
+          <xsd:element name="Subject" type="SubjectType" minOccurs="0" maxOccurs="1">
+
+        </xsd:element>
+        <xsd:element name="Headers" type="HeadersType" minOccurs="0" maxOccurs="1"></xsd:element>
+        <xsd:element name="Attachments" type="AttachmentsType" minOccurs="0" maxOccurs="1"></xsd:element>
+        <xsd:element name="Body" type="Body" minOccurs="0" maxOccurs="1"></xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="Body">
+    <xsd:sequence>
+      <xsd:element name="TextBody" type="xsd:string" minOccurs="0"></xsd:element>
+      <xsd:element name="HtmlBody" type="xsd:string" minOccurs="0"></xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="charset" type="xsd:string" default="UTF-8"/>
+  </xsd:complexType>
+  <xsd:complexType name="AttachmentsType">
+    <xsd:sequence>
+      <xsd:element name="Attachment" type="AttachmentType" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AttachmentType" mixed="true">
+   <xsd:simpleContent>
+   <xsd:extension base="xsd:string">
+    <xsd:attribute name="name" use="required" type="xsd:string">
+    </xsd:attribute>
+    <xsd:attribute name="contentId" type="xsd:string"/>
+    <xsd:attribute name="readFromFile" default="no">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="yes"></xsd:enumeration>
+          <xsd:enumeration value="no"></xsd:enumeration>
+          <xsd:enumeration value="true"></xsd:enumeration>
+          <xsd:enumeration value="false"></xsd:enumeration>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="base64Encoded" default="no">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="yes"></xsd:enumeration>
+          <xsd:enumeration value="no"></xsd:enumeration>
+          <xsd:enumeration value="true"></xsd:enumeration>
+          <xsd:enumeration value="false"></xsd:enumeration>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+    <xsd:complexType name="SubjectType" mixed="true">
+        <xsd:simpleContent>
+            <xsd:extension base="xsd:string">
+                <xsd:attribute name="charset" use="optional" type="xsd:string" default="UTF-8"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+  <xsd:complexType name="HeadersType">
+    <xsd:sequence>
+      <xsd:element name="Header" type="HeaderType" minOccurs="0" maxOccurs="unbounded"/>
+	</xsd:sequence>
+  </xsd:complexType>
+<xsd:complexType name="HeaderType">
+<xsd:attribute name="name" use="required" type="xsd:string"></xsd:attribute>
+<xsd:attribute name="value" use="required" type="xsd:string"></xsd:attribute>
+<xsd:attribute name="charset" use="optional" type="xsd:string" default="UTF-8"></xsd:attribute>    
+</xsd:complexType>
+
+    <xsd:complexType name="KeyStoreType">
+        <xsd:sequence>
+            <xsd:element name="KeyStoreType" type="xsd:string"/>
+            <xsd:element name="KeyStorePath" type="xsd:string"/>
+            <xsd:element name="Alias" type="xsd:string"/>
+            <xsd:element name="KeyStorePassword" type="xsd:string"/>
+            <xsd:element name="KeyPassword" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

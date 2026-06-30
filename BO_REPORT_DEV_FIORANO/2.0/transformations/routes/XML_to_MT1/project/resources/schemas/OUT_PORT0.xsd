@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.fiorano.com/fesb/activity/Text2XML1" xmlns:fsoa="http://www.fiorano.com/fesb/activity/Text2XML1" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/Text2XML1">
+   <xsd:element name="csv2MT-Conversion">
+      <xsd:complexType>
+         <xsd:sequence>
+            
+                     <xsd:element ref="fsoa:MT940"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+   <xsd:element name="MT940">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="tag1" type="xsd:string"/>
+                     <xsd:element name="tag2" type="xsd:string"/>
+                     <xsd:element name="tag20" type="xsd:string"/>
+                     <xsd:element name="tag25" type="xsd:string"/>
+                     <xsd:element name="tag28c" type="xsd:string"/>
+                     <xsd:element name="tag60f" type="xsd:string"/>
+                     <xsd:element name="tag62f" type="xsd:string"/>
+                     <xsd:element name="tag64" type="xsd:string"/>
+                     <xsd:element name="tag61" type="xsd:string"/>
+                     <xsd:element name="tag86" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+   <xsd:element name="csv2MT">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="1" ref="fsoa:MT940"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>

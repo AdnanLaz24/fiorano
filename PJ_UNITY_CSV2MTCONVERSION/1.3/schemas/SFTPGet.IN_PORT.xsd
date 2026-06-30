@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.fiorano.com/fesb/activity/FTPGet1/Request" xmlns="http://www.fiorano.com/fesb/activity/FTPGet1/Request">
+    <xsd:element name="FTPRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+            
+            <xsd:element name="LocalDirectory" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+            <xsd:element name="RemoteDirectory" type="xsd:string"/>
+            <xsd:element name="FilePattern" type="xsd:string"/>
+
+            <xsd:element name="TransferType" minOccurs="0" maxOccurs="1">
+                <xsd:complexType>
+                    <xsd:attribute name="value">
+                        <xsd:simpleType>
+                            <xsd:restriction base="xsd:string">
+                                <xsd:enumeration value="Ascii"/>
+                                <xsd:enumeration value="Binary"/>
+                            </xsd:restriction>
+                        </xsd:simpleType>
+                    </xsd:attribute>
+                </xsd:complexType>
+            </xsd:element>
+        
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:element>
+
+
+        </xsd:schema>

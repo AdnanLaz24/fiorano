@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:tns="http://www.fiorano.com/SOA/bc/cache" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/SOA/bc/cache">
+    <xsd:element name="Cache">
+        <xsd:complexType>
+            <xsd:choice>
+                <xsd:element name="All">
+                    <xsd:complexType/>
+                </xsd:element>
+                <xsd:element maxOccurs="unbounded" ref="tns:CacheEntry"/>
+            </xsd:choice>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="CacheEntry">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element ref="tns:Keys"/>
+                <xsd:element minOccurs="0" ref="tns:Data"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="Keys">
+        <xsd:complexType>
+            <xsd:all>
+                <xsd:element minOccurs="0" name="RemoteHost" type="xsd:string"/>
+            </xsd:all>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="Data">
+        <xsd:complexType>
+            <xsd:all>
+                <xsd:element minOccurs="0" name="KeyType" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="LocalDirectory" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="KeyFilePassword" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="RemoteDirectory" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="Timeout" type="xsd:int"/>
+                <xsd:element minOccurs="0" name="Login" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="Port" type="xsd:int"/>
+                <xsd:element minOccurs="0" name="Password" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="ClientAuthenticationtype" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="Protocol" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="FilePattern" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="Format" type="xsd:string"/>
+                <xsd:element minOccurs="0" name="PrivateKeyFile" type="xsd:string"/>
+            </xsd:all>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>

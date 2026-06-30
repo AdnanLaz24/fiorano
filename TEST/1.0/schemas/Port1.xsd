@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:fns="http://www.fiorano.com/fesb/activity/Splitter1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/Splitter1">
+   <xsd:element name="Splitter">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" name="FilePath" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="IsHeaderIncluded" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="FieldNames" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="SortKeys" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="FieldDelimiter" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="RecordDelimiter" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="ThrottlingInterval" type="xsd:int"/>
+            <xsd:element minOccurs="0" name="OutputFormat" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="RecordName" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="OutputDirectory" type="xsd:string"/>
+            <xsd:element minOccurs="0" name="SendEmpty" type="xsd:string"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>

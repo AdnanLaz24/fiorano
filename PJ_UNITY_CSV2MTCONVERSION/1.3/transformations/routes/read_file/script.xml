@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xalan="http://xml.apache.org/xslt" xmlns:datetime="http://exslt.org/dates-and-times" xmlns:math="http://exslt.org/math" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:lxslt="http://xml.apache.org/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://xml.apache.org/xslt/java" xmlns:set="http://exslt.org/sets" exclude-result-prefixes="xalan java lxslt" xmlns:ns2="http://www.fiorano.com/fesb/activity/FTPGet1/Response" xmlns:ns1="http://www.fiorano.com/fesb/activity/FileReader1" xmlns:ns4="http://www.w3.org/2001/XMLSchema" xmlns:MT2MX="http://xml.apache.org/xslt/java" xmlns:MTtoMX="http://xml.apache.org/xslt/java" xmlns:MTtoMXUtil="http://xml.apache.org/xslt/java" xmlns:MX2MT="http://xml.apache.org/xslt/java" xmlns:MXToMT="http://xml.apache.org/xslt/java" xmlns:MXtoMT="http://xml.apache.org/xslt/java" xmlns:New="http://xml.apache.org/xslt/java" xmlns:QueryGenerator="QueryGenerator" xmlns:dateConversion="dateConversion" xmlns:myext="myext" xmlns:mytime="mytime" xmlns:nurext="nurext" xmlns:randomNumberGenerator="http://xml.apache.org/xslt/java" xmlns:strings="strings" extension-element-prefixes="datetime set math MT2MX MTtoMX MTtoMXUtil MX2MT MXToMT MXtoMT New QueryGenerator dateConversion myext mytime nurext randomNumberGenerator strings">
+  <xsl:import href="GLOBAL_FUNCLET_PATH"></xsl:import>
+  <xsl:output method="xml" indent="yes" encoding="UTF-8" xalan:indent-amount="2" omit-xml-declaration="no"></xsl:output>
+  <xsl:variable name="document" select="/"></xsl:variable>
+  <xsl:variable name="document_OUT_PORT" select="document('OUT_PORT')"></xsl:variable>
+  <xsl:template match="/">
+    <ns1:Input>
+      <ComputeRelatedTo>
+        <xsl:value-of select="'/Fiorano/LOCAL/PJ_UNITY'"></xsl:value-of>
+      </ComputeRelatedTo>
+      <FileName>
+        <xsl:value-of select="substring-after($document_OUT_PORT/ns2:FTPResponse/ns2:RemoteFile,'/PJUnity/In/')"></xsl:value-of>
+        <xsl:value-of select="java:_setBooleanProperty($_TIF_MESSAGE_, 'QRIS', contains(translate(substring-after($document_OUT_PORT/ns2:FTPResponse/ns2:RemoteFile,'/PJUnity/In/'),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'QRIS'))"></xsl:value-of>
+        <xsl:value-of select="java:_setBooleanProperty($_TIF_MESSAGE_, 'EDC', contains(translate(substring-after($document_OUT_PORT/ns2:FTPResponse/ns2:RemoteFile,'/PJUnity/In/'),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'EDC'))"></xsl:value-of>
+        <xsl:value-of select="java:_setStringProperty($_TIF_MESSAGE_, 'FileName', substring-after($document_OUT_PORT/ns2:FTPResponse/ns2:RemoteFile,'/PJUnity/In/'))"></xsl:value-of>
+      </FileName>
+      <Directory>
+        <xsl:value-of select="'CSV'"></xsl:value-of>
+      </Directory>
+      <UseWorkingDirectory>
+        <xsl:value-of select="'1'"></xsl:value-of>
+      </UseWorkingDirectory>
+      <WorkingDirectory>
+        <xsl:value-of select="'WORK'"></xsl:value-of>
+      </WorkingDirectory>
+      <ErrorDirectory>
+        <xsl:value-of select="'ERR'"></xsl:value-of>
+      </ErrorDirectory>
+      <PostProcessingDirectory>
+        <xsl:value-of select="'BACKUP'"></xsl:value-of>
+      </PostProcessingDirectory>
+    </ns1:Input>
+  </xsl:template>
+<!--The list of parameters defined by user-->
+  <xsl:param name="_TIF_MESSAGE_"></xsl:param>
+</xsl:stylesheet>

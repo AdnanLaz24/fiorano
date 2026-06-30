@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_452" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.edbc.cache.configuration.CachePM"> 
+  <void property="configuredVersion"> 
+   <int>1300</int> 
+  </void> 
+  <void property="errorHandlingConfiguration"> 
+   <void property="errorActionsMap"> 
+    <void method="get"> 
+     <object class="com.fiorano.edbc.framework.service.exception.ServiceErrorID" method="getServiceErrorId"> 
+      <int>3</int> 
+     </object> 
+     <void method="clear"/> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+       <void property="id"> 
+        <int>5</int> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+    <void method="get"> 
+     <object class="com.fiorano.edbc.framework.service.exception.ServiceErrorID" method="getServiceErrorId"> 
+      <int>2</int> 
+     </object> 
+     <void method="clear"/> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+       <void property="id"> 
+        <int>1</int> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+    <void method="get"> 
+     <object class="com.fiorano.edbc.framework.service.exception.ServiceErrorID" method="getServiceErrorId"> 
+      <int>1</int> 
+     </object> 
+     <void method="clear"/> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.RetryAction"> 
+       <void property="configuration"> 
+        <object class="com.fiorano.edbc.framework.service.exception.RetryConfiguration"> 
+         <void property="otherActions"> 
+          <void method="put"> 
+           <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+            <void property="id"> 
+             <int>1</int> 
+            </void> 
+           </object> 
+           <int>1</int> 
+          </void> 
+          <void method="put"> 
+           <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"/> 
+           <int>1</int> 
+          </void> 
+         </void> 
+        </object> 
+       </void> 
+       <void property="id"> 
+        <int>2</int> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+       <void property="id"> 
+        <int>1</int> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="id"> 
+        <int>5</int> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="id"> 
+        <int>4</int> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+    <void method="get"> 
+     <object class="com.fiorano.edbc.framework.service.exception.ServiceErrorID" method="getServiceErrorId"> 
+      <int>0</int> 
+     </object> 
+     <void method="clear"/> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="id"> 
+        <int>6</int> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="enabled"> 
+        <boolean>true</boolean> 
+       </void> 
+       <void property="id"> 
+        <int>1</int> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="add"> 
+      <object class="com.fiorano.edbc.framework.service.exception.ErrorHandlingAction"> 
+       <void property="id"> 
+        <int>5</int> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+   </void> 
+  </void> 
+  <void property="fieldDefinitions"> 
+   <object class="com.fiorano.edbc.cache.configuration.FieldDefinitions"> 
+    <void property="fieldDefinitiontable"> 
+     <void method="put"> 
+      <string>RemoteHost</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="key"> 
+        <boolean>true</boolean> 
+       </void> 
+       <void property="name"> 
+        <string>RemoteHost</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>KeyType</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>KeyType</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>LocalDirectory</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>LocalDirectory</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>KeyFilePassword</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>KeyFilePassword</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>RemoteDirectory</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>RemoteDirectory</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Timeout</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>int</class> 
+       </void> 
+       <void property="name"> 
+        <string>Timeout</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Login</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>Login</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Port</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>int</class> 
+       </void> 
+       <void property="name"> 
+        <string>Port</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Password</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>Password</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>ClientAuthenticationtype</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>ClientAuthenticationtype</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Protocol</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>Protocol</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>FilePattern</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>FilePattern</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>Format</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>Format</string> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <string>PrivateKeyFile</string> 
+      <object class="com.fiorano.edbc.cache.configuration.FieldDefinition"> 
+       <void property="clazz"> 
+        <class>java.lang.String</class> 
+       </void> 
+       <void property="name"> 
+        <string>PrivateKeyFile</string> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+   </object> 
+  </void> 
+ </object> 
+</java> 

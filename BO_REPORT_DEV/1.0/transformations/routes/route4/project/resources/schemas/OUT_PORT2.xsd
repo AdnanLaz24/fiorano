@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="http://www.fiorano.com/fesb/activity/ConfigtoXML" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/ConfigtoXML">
+   <xsd:element name="EmptySchema">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="Config">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="host" type="xsd:string"/>
+                     <xsd:element name="port" type="xsd:string"/>
+                     <xsd:element name="username" type="xsd:string"/>
+                     <xsd:element name="password" type="xsd:string"/>
+                     <xsd:element name="privatekeytype" type="xsd:string"/>
+                     <xsd:element name="privatekeypath" type="xsd:string"/>
+                     <xsd:element name="privatekeypassword" type="xsd:string"/>
+                     <xsd:element name="path" type="xsd:string"/>
+                     <xsd:element name="localpath" type="xsd:string"/>
+                     <xsd:element name="source" type="xsd:string"/>
+                     <xsd:element name="protocol" type="xsd:string"/>
+                     <xsd:element name="clientauthenticationtype" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>

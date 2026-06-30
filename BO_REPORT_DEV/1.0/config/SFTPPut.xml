@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrGatewayConfigurations>
+    <BCConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_202" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.bcdk.BCDKConfigurationInfo"> 
+  <void property="JCAAdapterConfig"> 
+   <string>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#13;
+&lt;ESBAdapterConfigurations&gt;&#13;
+    &lt;ConnectionLess&gt;false&lt;/ConnectionLess&gt;&#13;
+    &lt;isConfigurationRequired&gt;true&lt;/isConfigurationRequired&gt;&#13;
+    &lt;isLicensed&gt;true&lt;/isLicensed&gt;&#13;
+    &lt;Inbound&gt;false&lt;/Inbound&gt;&#13;
+    &lt;AdapterInstanceProperties&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ESBAdapterInstanceProperties&quot;&gt; &#13;
+  &lt;void property=&quot;GUID&quot;&gt; &#13;
+   &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;appName&quot;&gt; &#13;
+   &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;appVersion&quot;&gt; &#13;
+   &lt;string&gt;1_0&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;domain&quot;&gt; &#13;
+   &lt;string&gt;BCConfigPropertySheet&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;instanceName&quot;&gt; &#13;
+   &lt;string&gt;SFTPPut&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;logCategories&quot;&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;FTPInteraction&lt;/string&gt; &#13;
+    &lt;object class=&quot;fiorano.esb.adapter.cfg.LogCategory&quot;&gt; &#13;
+     &lt;void property=&quot;loggerDescription&quot;&gt; &#13;
+      &lt;string&gt;FTPInteraction&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+     &lt;void property=&quot;loggerDisplayName&quot;&gt; &#13;
+      &lt;string&gt;FTPInteraction&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+     &lt;void property=&quot;loggerLevel&quot;&gt; &#13;
+      &lt;string&gt;SEVERE&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+     &lt;void property=&quot;loggerName&quot;&gt; &#13;
+      &lt;string&gt;com.fiorano.adapter.jca.ftp.cci.FTPInteraction&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+    &lt;/object&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/AdapterInstanceProperties&gt;&#13;
+    &lt;ConfigurationObjects&gt;&#13;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; &#13;
+  &lt;void property=&quot;beanClassName&quot;&gt; &#13;
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;beanObject&quot;&gt; &#13;
+   &lt;void property=&quot;FTPClientConfiguration&quot;&gt; &#13;
+    &lt;void property=&quot;currentDir&quot;&gt; &#13;
+     &lt;string&gt;/&lt;/string&gt; &#13;
+    &lt;/void&gt; &#13;
+    &lt;void property=&quot;ftpConnectionConfig&quot;&gt; &#13;
+     &lt;void property=&quot;configName&quot;&gt; &#13;
+      &lt;string&gt;SFTP_BO_REPORT&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+    &lt;/void&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;JNDIName&quot;&gt; &#13;
+    &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;configuredVersion&quot;&gt; &#13;
+    &lt;int&gt;1100&lt;/int&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;fileExtensions&quot;&gt; &#13;
+    &lt;string&gt;.Z, .zip, .jar, .tmp, .pgp, .exe, .gz, .temp, .dat&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;guid&quot;&gt; &#13;
+    &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;id&quot;&gt; &#13;
+    &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION__1_0__SFTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;useDynamicConnections&quot;&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;configParams&quot;&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsReconnection&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;description&quot;&gt; &#13;
+   &lt;string&gt;FTP Connection&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;icon&quot;&gt; &#13;
+   &lt;string&gt;ftpconnection.png&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;implClassName&quot;&gt; &#13;
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;name&quot;&gt; &#13;
+   &lt;string&gt;FTP&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;type&quot;&gt; &#13;
+   &lt;string&gt;javax.resource.spi.ManagedConnectionFactory&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/ConfigurationObject&gt;&#13;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; &#13;
+  &lt;void property=&quot;beanClassName&quot;&gt; &#13;
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.cci.put.FTPPutInteractionSpec&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;beanObject&quot;&gt; &#13;
+   &lt;void property=&quot;autoCreateDirs&quot;&gt; &#13;
+    &lt;boolean&gt;false&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;checkFileLocks&quot;&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;closeAfterEachRequest&quot;&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;configuredVersion&quot;&gt; &#13;
+    &lt;int&gt;1300&lt;/int&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;deleteAfterTransfer&quot;&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;errorActionsMap&quot;&gt; &#13;
+    &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorActionsMap&quot;&gt; &#13;
+     &lt;void property=&quot;errorActionsMap&quot;&gt; &#13;
+      &lt;void method=&quot;put&quot;&gt; &#13;
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; &#13;
+        &lt;void property=&quot;errorID&quot;&gt; &#13;
+         &lt;int&gt;2&lt;/int&gt; &#13;
+        &lt;/void&gt; &#13;
+       &lt;/object&gt; &#13;
+       &lt;object class=&quot;java.util.ArrayList&quot;&gt; &#13;
+        &lt;void method=&quot;add&quot;&gt; &#13;
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; &#13;
+          &lt;void property=&quot;active&quot;&gt; &#13;
+           &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;errorActionID&quot;&gt; &#13;
+           &lt;int&gt;4&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+         &lt;/object&gt; &#13;
+        &lt;/void&gt; &#13;
+        &lt;void method=&quot;add&quot;&gt; &#13;
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.RetryErrorAction&quot;&gt; &#13;
+          &lt;void property=&quot;active&quot;&gt; &#13;
+           &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;errorActionID&quot;&gt; &#13;
+           &lt;int&gt;1&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;noOfRetries&quot;&gt; &#13;
+           &lt;int&gt;3&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;repeatInterval&quot;&gt; &#13;
+           &lt;long&gt;10000&lt;/long&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;sendErrorAfterTries&quot;&gt; &#13;
+           &lt;int&gt;3&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+         &lt;/object&gt; &#13;
+        &lt;/void&gt; &#13;
+        &lt;void method=&quot;add&quot;&gt; &#13;
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; &#13;
+          &lt;void property=&quot;errorActionID&quot;&gt; &#13;
+           &lt;int&gt;3&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+         &lt;/object&gt; &#13;
+        &lt;/void&gt; &#13;
+       &lt;/object&gt; &#13;
+      &lt;/void&gt; &#13;
+      &lt;void method=&quot;put&quot;&gt; &#13;
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; &#13;
+        &lt;void property=&quot;errorID&quot;&gt; &#13;
+         &lt;int&gt;1&lt;/int&gt; &#13;
+        &lt;/void&gt; &#13;
+       &lt;/object&gt; &#13;
+       &lt;object class=&quot;java.util.ArrayList&quot;&gt; &#13;
+        &lt;void method=&quot;add&quot;&gt; &#13;
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; &#13;
+          &lt;void property=&quot;active&quot;&gt; &#13;
+           &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;errorActionID&quot;&gt; &#13;
+           &lt;int&gt;4&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+         &lt;/object&gt; &#13;
+        &lt;/void&gt; &#13;
+        &lt;void method=&quot;add&quot;&gt; &#13;
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.RetryErrorAction&quot;&gt; &#13;
+          &lt;void property=&quot;active&quot;&gt; &#13;
+           &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;noOfRetries&quot;&gt; &#13;
+           &lt;int&gt;3&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;repeatInterval&quot;&gt; &#13;
+           &lt;long&gt;10000&lt;/long&gt; &#13;
+          &lt;/void&gt; &#13;
+          &lt;void property=&quot;sendErrorAfterTries&quot;&gt; &#13;
+           &lt;int&gt;3&lt;/int&gt; &#13;
+          &lt;/void&gt; &#13;
+         &lt;/object&gt; &#13;
+        &lt;/void&gt; &#13;
+       &lt;/object&gt; &#13;
+      &lt;/void&gt; &#13;
+      &lt;void method=&quot;put&quot;&gt; &#13;
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; &#13;
+        &lt;void property=&quot;errorID&quot;&gt; &#13;
+         &lt;int&gt;0&lt;/int&gt; &#13;
+        &lt;/void&gt; &#13;
+       &lt;/object&gt; &#13;
+       &lt;object class=&quot;java.util.ArrayList&quot;/&gt; &#13;
+      &lt;/void&gt; &#13;
+     &lt;/void&gt; &#13;
+    &lt;/object&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;ftpServiceConfiguration&quot;&gt; &#13;
+    &lt;void property=&quot;ftpTargetConfig&quot;&gt; &#13;
+     &lt;void property=&quot;configName&quot;&gt; &#13;
+      &lt;string&gt;SFTP_BO_Report_Process&lt;/string&gt; &#13;
+     &lt;/void&gt; &#13;
+    &lt;/void&gt; &#13;
+    &lt;void property=&quot;postfixDateTimeFormat&quot;&gt; &#13;
+     &lt;boolean&gt;false&lt;/boolean&gt; &#13;
+    &lt;/void&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;guid&quot;&gt; &#13;
+    &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;id&quot;&gt; &#13;
+    &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION__1_0__SFTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void property=&quot;targetNamespace&quot;&gt; &#13;
+    &lt;string&gt;http://www.fiorano.com/fesb/activity/SFTPPut&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;category&quot;&gt; &#13;
+   &lt;string&gt;Bridges&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;configParams&quot;&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsScheduling&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsReconnection&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;enableScheduling&lt;/string&gt; &#13;
+    &lt;boolean&gt;false&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsStudio&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;description&quot;&gt; &#13;
+   &lt;string&gt;The FTPPut service is used to upload file to the FTPServer&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;icon&quot;&gt; &#13;
+   &lt;string&gt;ftpput.png&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;implClassName&quot;&gt; &#13;
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.cci.put.FTPPutInteractionSpec&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;name&quot;&gt; &#13;
+   &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;type&quot;&gt; &#13;
+   &lt;string&gt;javax.resource.cci.InteractionSpec&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/ConfigurationObject&gt;&#13;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; &#13;
+  &lt;void property=&quot;beanClassName&quot;&gt; &#13;
+   &lt;class&gt;fiorano.esb.adapter.jca.cci.ESBConnectionSpec&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;beanObject&quot;&gt; &#13;
+   &lt;void property=&quot;MCFClassName&quot;&gt; &#13;
+    &lt;string&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/string&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;category&quot;&gt; &#13;
+   &lt;string&gt;Bridges&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;configParams&quot;&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsScheduling&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsReconnection&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;enableScheduling&lt;/string&gt; &#13;
+    &lt;boolean&gt;false&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+   &lt;void method=&quot;put&quot;&gt; &#13;
+    &lt;string&gt;supportsStudio&lt;/string&gt; &#13;
+    &lt;boolean&gt;true&lt;/boolean&gt; &#13;
+   &lt;/void&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;description&quot;&gt; &#13;
+   &lt;string&gt;The FTPPut service is used to upload file to the FTPServer&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;icon&quot;&gt; &#13;
+   &lt;string&gt;ftpput.png&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;implClassName&quot;&gt; &#13;
+   &lt;class&gt;fiorano.esb.adapter.jca.cci.ESBConnectionSpec&lt;/class&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;name&quot;&gt; &#13;
+   &lt;string&gt;FTPPut&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;type&quot;&gt; &#13;
+   &lt;string&gt;javax.resource.cci.ConnectionSpec&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/ConfigurationObject&gt;&#13;
+    &lt;/ConfigurationObjects&gt;&#13;
+    &lt;InputRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; &#13;
+  &lt;void property=&quot;rootElementName&quot;&gt; &#13;
+   &lt;string&gt;FTPRequest&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;structure&quot;&gt; &#13;
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot;?&amp;gt;&#13;
+&amp;lt;xsd:schema xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot; targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/SFTPPut/Request&amp;quot;  xmlns=&amp;quot;http://www.fiorano.com/fesb/activity/SFTPPut/Request&amp;quot;&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;FTPRequest&amp;quot;&amp;gt;&#13;
+        &amp;lt;xsd:complexType&amp;gt;&#13;
+            &amp;lt;xsd:sequence&amp;gt;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ConnectionFactorySettings&amp;quot;&amp;gt;&amp;#13;&#13;
+        &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+            &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ConnectionProperties&amp;quot;&amp;gt;&amp;#13;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Protocol&amp;quot;&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;FTP&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;SFTP&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;FTPS&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;RemoteHost&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Port&amp;quot; type=&amp;quot;xsd:int&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:choice&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;FTPProperties&amp;quot;&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Login&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Password&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;SFTPProperties&amp;quot;&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ClientAuthenticationtype&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;Password&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;Private Key&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;Both&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Login&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Password&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;PrivateKeyFile&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyType&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;DSA&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;RSA&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyFilePassword&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;VerifyHostKey&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;FTPSProperties&amp;quot;&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ClientAuthenticationtype&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;Password&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                        &amp;lt;xsd:enumeration value=&amp;quot;Password and KeyStore&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Login&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Password&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;UseImplicitFTPS&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStoreFile&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStorePassword&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStoreAlias&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;PrivateKeyPassword&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;VerifyHostKey&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                            &amp;lt;/xsd:choice&amp;gt;&amp;#13;&#13;
+                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;AdvancedProperties&amp;quot;&amp;gt;&amp;#13;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Timeout&amp;quot; type=&amp;quot;xsd:int&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;CurrentDir&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ConnectMode&amp;quot;&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;Active&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;Passive&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;TransferType&amp;quot;&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:simpleType&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;Ascii&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:enumeration value=&amp;quot;Binary&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:restriction&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:simpleType&amp;gt;&amp;#13;&#13;
+                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;FileExtensionsTobeFiltered&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;DebugResponses&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;SiteCommandParameters&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ParsingFormatForDirectoryPath&amp;quot;&amp;gt;&amp;#13;&#13;
+                                &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;xsd:simpleContent&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;xsd:extension base=&amp;quot;xsd:string&amp;quot;&amp;gt;&amp;#13;&#13;
+                                            &amp;lt;xsd:attribute name=&amp;quot;Enable&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                                        &amp;lt;/xsd:extension&amp;gt;&amp;#13;&#13;
+                                    &amp;lt;/xsd:simpleContent&amp;gt;&amp;#13;&#13;
+                                &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                            &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;SSLSettings&amp;quot;&amp;gt;&amp;#13;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;AcceptServerCertificate&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;IgnoreHostnameMismatch&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;TrustStoreLocation&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;TrustStorePassword&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStoreLocation&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStorePassword&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStoreType&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;JKS&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;TrustStoreType&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;JKS&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;TrustManagerFactoryType&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;SunX509&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyManagerFactoryType&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;SunX509&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;SecurityProviderClass&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;com.sun.net.ssl.internal.ssl.Provider&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;SecurityProptocol&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element default=&amp;quot;TLS&amp;quot; minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;KeyStoreClientKey&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:attribute name=&amp;quot;EnableSSL&amp;quot; type=&amp;quot;xsd:boolean&amp;quot; use=&amp;quot;required&amp;quot;/&amp;gt;&amp;#13;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ProxySettings&amp;quot;&amp;gt;&amp;#13;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:sequence&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ProxyAddress&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;ProxyPort&amp;quot; type=&amp;quot;xsd:int&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Username&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;Password&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&amp;#13;&#13;
+                            &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; name=&amp;quot;UseSocksProxy&amp;quot; type=&amp;quot;xsd:boolean&amp;quot;/&amp;gt;&amp;#13;&#13;
+                        &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+                        &amp;lt;xsd:attribute name=&amp;quot;UseProxyServer&amp;quot; type=&amp;quot;xsd:boolean&amp;quot; use=&amp;quot;required&amp;quot;/&amp;gt;&amp;#13;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+                &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+            &amp;lt;/xsd:sequence&amp;gt;&amp;#13;&#13;
+        &amp;lt;/xsd:complexType&amp;gt;&amp;#13;&#13;
+    &amp;lt;/xsd:element&amp;gt;&amp;#13;&#13;
+&#13;
+                &amp;lt;xsd:element name=&amp;quot;LocalPath&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element name=&amp;quot;RemoteDirectory&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;            &#13;
+                &amp;lt;xsd:element name=&amp;quot;RemoteFile&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element name=&amp;quot;Append&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot;&amp;gt;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&#13;
+                        &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;&#13;
+                            &amp;lt;xsd:simpleType&amp;gt;&#13;
+                                &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&#13;
+                                    &amp;lt;xsd:enumeration value=&amp;quot;true&amp;quot;/&amp;gt;&#13;
+                                    &amp;lt;xsd:enumeration value=&amp;quot;false&amp;quot;/&amp;gt;&#13;
+                                &amp;lt;/xsd:restriction&amp;gt;&#13;
+                            &amp;lt;/xsd:simpleType&amp;gt;&#13;
+                        &amp;lt;/xsd:attribute&amp;gt;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&#13;
+                &amp;lt;/xsd:element&amp;gt;&#13;
+                &amp;lt;xsd:element name=&amp;quot;TransferType&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot;&amp;gt;&#13;
+                    &amp;lt;xsd:complexType&amp;gt;&#13;
+                        &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;&#13;
+                            &amp;lt;xsd:simpleType&amp;gt;&#13;
+                                &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&#13;
+                                    &amp;lt;xsd:enumeration value=&amp;quot;Ascii&amp;quot;/&amp;gt;&#13;
+                                    &amp;lt;xsd:enumeration value=&amp;quot;Binary&amp;quot;/&amp;gt;&#13;
+                                &amp;lt;/xsd:restriction&amp;gt;&#13;
+                            &amp;lt;/xsd:simpleType&amp;gt;&#13;
+                        &amp;lt;/xsd:attribute&amp;gt;&#13;
+                    &amp;lt;/xsd:complexType&amp;gt;&#13;
+                &amp;lt;/xsd:element&amp;gt;&#13;
+            &amp;lt;/xsd:sequence&amp;gt;&#13;
+        &amp;lt;/xsd:complexType&amp;gt;&#13;
+    &amp;lt;/xsd:element&amp;gt;&#13;
+&amp;lt;/xsd:schema&amp;gt;&#13;
+&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;targetNamespace&quot;&gt; &#13;
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/SFTPPut/Request&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/InputRecordDefinition&gt;&#13;
+    &lt;OutputRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; &#13;
+  &lt;void property=&quot;rootElementName&quot;&gt; &#13;
+   &lt;string&gt;FTPResponse&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;structure&quot;&gt; &#13;
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot;?&amp;gt;&#13;
+&amp;lt;xsd:schema targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/SFTPPut/Response&amp;quot;  xmlns=&amp;quot;http://www.fiorano.com/fesb/activity/SFTPPut/Response&amp;quot; xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot;&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;FTPResponse&amp;quot;&amp;gt;&#13;
+        &amp;lt;xsd:complexType&amp;gt;&#13;
+            &amp;lt;xsd:sequence&amp;gt;&#13;
+                &amp;lt;xsd:element ref=&amp;quot;LocalPath&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element ref=&amp;quot;RemoteFile&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; ref=&amp;quot;Append&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element ref=&amp;quot;TransferType&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; ref=&amp;quot;BytesTransferred&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; ref=&amp;quot;TotalBytes&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element ref=&amp;quot;ReplyCode&amp;quot;  minOccurs=&amp;quot;0&amp;quot;/&amp;gt;&#13;
+                &amp;lt;xsd:element ref=&amp;quot;ReplyText&amp;quot;  minOccurs=&amp;quot;0&amp;quot;/&amp;gt;&#13;
+            &amp;lt;/xsd:sequence&amp;gt;&#13;
+        &amp;lt;/xsd:complexType&amp;gt;&#13;
+    &amp;lt;/xsd:element&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;LocalPath&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;RemoteFile&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;Append&amp;quot;&amp;gt;&#13;
+        &amp;lt;xsd:complexType&amp;gt;&#13;
+            &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;&#13;
+                &amp;lt;xsd:simpleType&amp;gt;&#13;
+                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&#13;
+                        &amp;lt;xsd:enumeration value=&amp;quot;true&amp;quot;/&amp;gt;&#13;
+                        &amp;lt;xsd:enumeration value=&amp;quot;false&amp;quot;/&amp;gt;&#13;
+                    &amp;lt;/xsd:restriction&amp;gt;&#13;
+                &amp;lt;/xsd:simpleType&amp;gt;&#13;
+            &amp;lt;/xsd:attribute&amp;gt;&#13;
+        &amp;lt;/xsd:complexType&amp;gt;&#13;
+    &amp;lt;/xsd:element&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;TransferType&amp;quot;&amp;gt;&#13;
+        &amp;lt;xsd:complexType&amp;gt;&#13;
+            &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;&#13;
+                &amp;lt;xsd:simpleType&amp;gt;&#13;
+                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;&#13;
+                        &amp;lt;xsd:enumeration value=&amp;quot;Ascii&amp;quot;/&amp;gt;&#13;
+                        &amp;lt;xsd:enumeration value=&amp;quot;Binary&amp;quot;/&amp;gt;&#13;
+                    &amp;lt;/xsd:restriction&amp;gt;&#13;
+                &amp;lt;/xsd:simpleType&amp;gt;&#13;
+            &amp;lt;/xsd:attribute&amp;gt;&#13;
+        &amp;lt;/xsd:complexType&amp;gt;&#13;
+    &amp;lt;/xsd:element&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;BytesTransferred&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;TotalBytes&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;ReplyCode&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;ReplyText&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+&amp;lt;/xsd:schema&amp;gt;&#13;
+&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;targetNamespace&quot;&gt; &#13;
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/SFTPPut/Response&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/OutputRecordDefinition&gt;&#13;
+    &lt;FaultRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &#13;
+&lt;java version=&quot;1.8.0_202&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; &#13;
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; &#13;
+  &lt;void property=&quot;rootElementName&quot;&gt; &#13;
+   &lt;string&gt;Error&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;structure&quot;&gt; &#13;
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot; ?&amp;gt;&#13;
+&amp;lt;xsd:schema xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot; targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/fault&amp;quot; xmlns:tns=&amp;quot;http://www.fiorano.com/fesb/activity/fault&amp;quot;&amp;gt;&#13;
+    &amp;lt;xsd:element name=&amp;quot;Error&amp;quot;&amp;gt;&#13;
+       &amp;lt;xsd:complexType&amp;gt;&#13;
+          &amp;lt;xsd:sequence&amp;gt;&#13;
+            &amp;lt;xsd:element name=&amp;quot;errorCode&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+            &amp;lt;xsd:element name=&amp;quot;errorMessage&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;&#13;
+            &amp;lt;xsd:element name=&amp;quot;errorDetail&amp;quot; type=&amp;quot;xsd:string&amp;quot; minOccurs=&amp;quot;0&amp;quot;/&amp;gt;&#13;
+            &amp;lt;xsd:element name=&amp;quot;data&amp;quot; type=&amp;quot;tns:data&amp;quot; minOccurs=&amp;quot;0&amp;quot;/&amp;gt;&#13;
+          &amp;lt;/xsd:sequence&amp;gt;&#13;
+       &amp;lt;/xsd:complexType&amp;gt;&#13;
+    &amp;lt;/xsd:element&amp;gt;&#13;
+    &amp;lt;xsd:complexType name=&amp;quot;data&amp;quot;&amp;gt;&#13;
+	  &amp;lt;xsd:sequence&amp;gt;&#13;
+         &amp;lt;xsd:any namespace=&amp;quot;##any&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;unbounded&amp;quot; processContents=&amp;quot;lax&amp;quot;/&amp;gt;&#13;
+      &amp;lt;/xsd:sequence&amp;gt;&#13;
+    &amp;lt;/xsd:complexType&amp;gt;&#13;
+&amp;lt;/xsd:schema&amp;gt;&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+  &lt;void property=&quot;targetNamespace&quot;&gt; &#13;
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/fault&lt;/string&gt; &#13;
+  &lt;/void&gt; &#13;
+ &lt;/object&gt; &#13;
+&lt;/java&gt; &#13;
+]]&gt;&lt;/FaultRecordDefinition&gt;&#13;
+&lt;/ESBAdapterConfigurations&gt;&#13;
+</string> 
+  </void> 
+ </object> 
+</java> 
+]]></BCConfigurations>
+    <TransportConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_202" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.tr.TrConfigurationInfo"/> 
+</java> 
+]]></TransportConfigurations>
+    <ErrorConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_202" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.error.ErrorConfigurationInfo"> 
+  <void property="errorActionsMap"> 
+   <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorActionsMap"> 
+    <void property="errorActionsMap"> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>2</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>4</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.RetryErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>1</int> 
+         </void> 
+         <void property="noOfRetries"> 
+          <int>3</int> 
+         </void> 
+         <void property="repeatInterval"> 
+          <long>10000</long> 
+         </void> 
+         <void property="sendErrorAfterTries"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="errorActionID"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="errorActionID"> 
+          <int>12</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>1</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>4</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.RetryErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="noOfRetries"> 
+          <int>3</int> 
+         </void> 
+         <void property="repeatInterval"> 
+          <long>10000</long> 
+         </void> 
+         <void property="sendErrorAfterTries"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="errorActionID"> 
+          <int>12</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>0</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>2</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+   </object> 
+  </void> 
+ </object> 
+</java> 
+]]></ErrorConfigurations>
+    <SchedulerConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_202" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.scheduler.SchedulerConfigurationInfo"> 
+  <void property="startDate"> 
+   <object class="java.util.Date"> 
+    <long>1763954663000</long> 
+   </object> 
+  </void> 
+  <void property="unit"> 
+   <string>seconds</string> 
+  </void> 
+ </object> 
+</java> 
+]]></SchedulerConfigurations>
+</TrGatewayConfigurations>

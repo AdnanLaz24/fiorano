@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<target:target xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:target="http://fiorano.com/environment/1.0" xsi:schemaLocation="http://fiorano.com/environment/1.0 env.xsd">
+  <target:instance name="XMLtoMT940">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property configurationType="resource" encrypt="false" name="MessageSchema Directory Configuration" type="NamedObject">SwiftMTSchemaDirectory</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="SMTPAlert">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="AuthenticationConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.services.common.security.AuthenticationConfiguration&quot; xmlns:ns2=&quot;uri:com.fiorano.services.common.jaxb.adapter&quot; xmlns:ns1=&quot;uri:com.fiorano.services.common.security&quot;>
+    &lt;ns1:passwordFromVault>false&lt;/ns1:passwordFromVault>
+    &lt;ns1:customPasswordEncryption>false&lt;/ns1:customPasswordEncryption>
+    &lt;ns1:authenticationRequired>false&lt;/ns1:authenticationRequired>
+    &lt;ns1:type>BASIC&lt;/ns1:type>
+    &lt;ns1:username>ayrton&lt;/ns1:username>
+    &lt;ns1:password>AZw+OOtc6vJBsyxLHLHnvQ==&lt;/ns1:password>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Connection Time Out" type="java.lang.Integer">-1</target:property>
+      <target:property encrypt="false" name="Email ID" type="java.lang.String">ayrton@fiorano.com</target:property>
+      <target:property encrypt="false" name="SMTPConnectionConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.smtp.spi.outbound.SMTPConnectionConfiguration&quot; xmlns:ns2=&quot;uri:com.fiorano.services.common.jaxb.adapter&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.smtp.spi.outbound&quot;>
+    &lt;ns1:mailServerName>mailserver.fiorano.com&lt;/ns1:mailServerName>
+    &lt;ns1:mailServerPort>25&lt;/ns1:mailServerPort>
+    &lt;ns1:useDefaultSession>false&lt;/ns1:useDefaultSession>
+    &lt;ns1:connectionProperties/>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Time Out" type="java.lang.Integer">-1</target:property>
+      <target:property encrypt="false" name="Protocol" type="java.lang.String">SMTP</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="FileReaderCSV">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Action" type="java.lang.String">MOVE</target:property>
+      <target:property encrypt="false" name="Pre Processing Arguments" type="java.lang.String"></target:property>
+      <target:property configurationType="component" encrypt="false" name="FileReaderConfiguration" type="NamedObject">FILEREADER_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">\Fiorano\LOCAL\PJ_UNITY\BACKUP</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="FileWriterLocal">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Arguments" type="java.lang.String"></target:property>
+      <target:property configurationType="component" encrypt="false" name="FileWriterConfiguration" type="NamedObject">FILEWRITER_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="File Encoding" type="java.lang.String">UTF-8</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLQRIS">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;0&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot; escapeChar=&quot;5c&quot;&amp;gt;7c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNo&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Date&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionAmount&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MDR&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;RRN&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MID&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TID&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MerchantName&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;IssBankCode&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Note&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Narrative&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TrxType&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;SumAmmount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="CSVtoXMLEDC">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;csv2MT-Conversion&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;0&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;7c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AccountNo&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Date&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionDate&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TransactionAmount&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MDR&quot;&amp;gt;
+				&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;AuthCode&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MID&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TID&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;MerchantName&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CardNo&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Narrative&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;TrxType&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;CreditDebit&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Currency&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;SumAmmount&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="XMLSplitter">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="SFTPPut">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property configurationType="resource" encrypt="false" name="FTPConnectionConfiguration" type="NamedObject">SFTP_PJ_UNITY</target:property>
+      <target:property configurationType="component" encrypt="false" name="FTPPutTargetConfiguration" type="NamedObject">SFTP_PJ_UNITY_DESTINATION</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigCache">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="SFTPGet1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FTPGetTargetConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.ftp.model.FTPGetTargetConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.ftp.model&quot;>
+    &lt;ns1:targetDirectory>CSV&lt;/ns1:targetDirectory>
+    &lt;ns1:useTempTargetDirectory>true&lt;/ns1:useTempTargetDirectory>
+    &lt;ns1:tempTargetDirectory>TEMP&lt;/ns1:tempTargetDirectory>
+    &lt;ns1:actionIfSameFileExists>RENAME&lt;/ns1:actionIfSameFileExists>
+    &lt;ns1:appendDateTimeFormatPostfix>MMddyy&lt;/ns1:appendDateTimeFormatPostfix>
+    &lt;ns1:appendCounter>true&lt;/ns1:appendCounter>
+    &lt;ns1:autoCreateTargetDir>true&lt;/ns1:autoCreateTargetDir>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Parent Directory(Local)" type="java.lang.String">/Fiorano/LOCAL/PJ_UNITY</target:property>
+      <target:property configurationType="resource" encrypt="false" name="FTPConnectionConfiguration" type="NamedObject">SFTP_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigSplit">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="ConfigReader">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="Post Processing Action" type="java.lang.String">NO_ACTION</target:property>
+      <target:property configurationType="component" encrypt="false" name="FileReaderConfiguration" type="NamedObject">SFTP_CONFIG_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="Pre Processing Arguments" type="java.lang.String"></target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="ConfigtoXML">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FlatXMLConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.jca.flattoxml.FlatXMLConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.jca.flattoxml&quot;>
+    &lt;ns1:schemaContent>&amp;lt;FileLayout&amp;gt;
+   &amp;lt;FileSections name=&quot;SourceConfiguration&quot;&amp;gt;
+      &amp;lt;GlobalParsingInfo ignore-lines-start-lineno=&quot;0&quot; ignore-lines-end-lineno=&quot;0&quot;&amp;gt;
+         &amp;lt;RecordDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;0a&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/RecordDelimiter&amp;gt;
+      &amp;lt;/GlobalParsingInfo&amp;gt;
+      &amp;lt;Record xmlType=&quot;Element&quot; minOccurs=&quot;-1&quot; maxOccurs=&quot;-1&quot; parsingType=&quot;DELIMITED&quot; childCount=&quot;0&quot; name=&quot;MT940&quot;&amp;gt;
+         &amp;lt;RecordIdentifier type=&quot;None&quot;/&amp;gt;
+         &amp;lt;FieldDelimiter&amp;gt;
+            &amp;lt;Delimiter type=&quot;custom-delimiter&quot; escapeCharType=&quot;Character&quot;&amp;gt;7c&amp;lt;/Delimiter&amp;gt;
+         &amp;lt;/FieldDelimiter&amp;gt;
+         &amp;lt;RecordContent&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;RemoteHost&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;KeyType&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;LocalDirectory&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;KeyFilePassword&quot;&amp;gt;
+		&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;RemoteDirectory&quot;&amp;gt;
+		&amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Timeout&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;int&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Login&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Port&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;int&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Password&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Protocol&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot;  trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;ClientAuthenticationtype&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;FilePattern&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+            &amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;PrivateKeyFile&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+&amp;lt;Field xmlType=&quot;Element&quot; trimspaces=&quot;Leading&quot; alignment=&quot;LEFT&quot; mapIfNull=&quot;NO&quot; name=&quot;Format&quot;&amp;gt;
+               &amp;lt;DataType format=&quot;&quot;&amp;gt;String&amp;lt;/DataType&amp;gt;
+            &amp;lt;/Field&amp;gt;
+         &amp;lt;/RecordContent&amp;gt;
+      &amp;lt;/Record&amp;gt;
+   &amp;lt;/FileSections&amp;gt;
+&amp;lt;/FileLayout&amp;gt;&lt;/ns1:schemaContent>
+&lt;/ns1:namedConfiguration>
+</target:property>
+    </target:configuration-properties>
+  </target:instance>
+  <target:instance name="Timer">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="Timer1">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties/>
+  </target:instance>
+  <target:instance name="SFTPGet">
+    <target:instance-properties>
+      <target:deployment cache="true" nodes="fps"/>
+    </target:instance-properties>
+    <target:configuration-properties>
+      <target:property encrypt="false" name="FTPGetTargetConfiguration" type="NamedObject">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?>
+&lt;ns1:namedConfiguration ns1:CLASS_NAME=&quot;com.fiorano.adapter.ftp.model.FTPGetTargetConfiguration&quot; xmlns:ns1=&quot;uri:com.fiorano.adapter.ftp.model&quot;>
+    &lt;ns1:targetDirectory>CSV&lt;/ns1:targetDirectory>
+    &lt;ns1:useTempTargetDirectory>true&lt;/ns1:useTempTargetDirectory>
+    &lt;ns1:tempTargetDirectory>TEMP&lt;/ns1:tempTargetDirectory>
+    &lt;ns1:actionIfSameFileExists>RENAME&lt;/ns1:actionIfSameFileExists>
+    &lt;ns1:appendDateTimeFormatPostfix>MMddyy&lt;/ns1:appendDateTimeFormatPostfix>
+    &lt;ns1:appendCounter>true&lt;/ns1:appendCounter>
+    &lt;ns1:autoCreateTargetDir>true&lt;/ns1:autoCreateTargetDir>
+&lt;/ns1:namedConfiguration>
+</target:property>
+      <target:property encrypt="false" name="Parent Directory(Local)" type="java.lang.String">/Fiorano/LOCAL/PJ_UNITY</target:property>
+      <target:property configurationType="resource" encrypt="false" name="FTPConnectionConfiguration" type="NamedObject">SFTP_PJ_UNITY</target:property>
+      <target:property encrypt="false" name="Post Processing Directory" type="java.lang.String">.</target:property>
+    </target:configuration-properties>
+  </target:instance>
+</target:target>

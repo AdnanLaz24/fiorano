@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xalan="http://xml.apache.org/xslt" xmlns:datetime="http://exslt.org/dates-and-times" xmlns:math="http://exslt.org/math" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:lxslt="http://xml.apache.org/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://xml.apache.org/xslt/java" xmlns:set="http://exslt.org/sets" exclude-result-prefixes="xalan java lxslt" xmlns:ns1="http://www.fiorano.com/fesb/activity/Text2XML1" xmlns:ns2="http://www.w3.org/2001/XMLSchema" xmlns:MT2MX="http://xml.apache.org/xslt/java" xmlns:MTtoMX="http://xml.apache.org/xslt/java" xmlns:MTtoMXUtil="http://xml.apache.org/xslt/java" xmlns:MX2MT="http://xml.apache.org/xslt/java" xmlns:MXToMT="http://xml.apache.org/xslt/java" xmlns:MXtoMT="http://xml.apache.org/xslt/java" xmlns:New="http://xml.apache.org/xslt/java" xmlns:QueryGenerator="QueryGenerator" xmlns:dateConversion="dateConversion" xmlns:myext="myext" xmlns:mytime="mytime" xmlns:nurext="nurext" xmlns:strings="strings" extension-element-prefixes="datetime set math MT2MX MTtoMX MTtoMXUtil MX2MT MXToMT MXtoMT New QueryGenerator dateConversion myext mytime nurext strings">
+  <xsl:import href="GLOBAL_FUNCLET_PATH"></xsl:import>
+  <xsl:output method="xml" indent="yes" encoding="UTF-8" xalan:indent-amount="2" omit-xml-declaration="no"></xsl:output>
+  <xsl:variable name="document" select="/"></xsl:variable>
+  <xsl:variable name="document_OUT_PORT" select="document('OUT_PORT')"></xsl:variable>
+  <xsl:template match="/">
+    <ns1:csv2MT-Conversion>
+      <xsl:for-each select="$document_OUT_PORT/ns1:csv2MT-Conversion/ns1:MT940">
+        <ns1:MT940>
+          <ns1:tag1>
+            <xsl:value-of select="'F01BANK DANAMON'"></xsl:value-of>
+          </ns1:tag1>
+          <ns1:tag2>
+            <xsl:value-of select="'I940'"></xsl:value-of>
+            <xsl:value-of select="./ns1:AccountNo"></xsl:value-of>
+          </ns1:tag2>
+          <ns1:tag25>
+            <xsl:value-of select="./ns1:AccountNo"></xsl:value-of>
+          </ns1:tag25>
+          <ns1:tag28c>
+            <xsl:value-of select="./ns1:Date"></xsl:value-of>
+          </ns1:tag28c>
+          <ns1:tag60f>
+            <xsl:value-of select="'C'"></xsl:value-of>
+            <xsl:value-of select="./ns1:TransactionDate"></xsl:value-of>
+            <xsl:value-of select="./ns1:Currency"></xsl:value-of>
+            <xsl:value-of select="'0'"></xsl:value-of>
+          </ns1:tag60f>
+          <ns1:tag62f>
+            <xsl:value-of select="'C'"></xsl:value-of>
+            <xsl:value-of select="./ns1:TransactionDate"></xsl:value-of>
+            <xsl:value-of select="./ns1:Currency"></xsl:value-of>
+            <xsl:value-of select="./ns1:SumAmmount"></xsl:value-of>
+          </ns1:tag62f>
+          <ns1:tag61>
+            <xsl:value-of select="./ns1:TransactionDate"></xsl:value-of>
+            <xsl:value-of select="./ns1:CreditDebit"></xsl:value-of>
+            <xsl:value-of select="./ns1:Currency"></xsl:value-of>
+            <xsl:value-of select="./ns1:TransactionAmount"></xsl:value-of>
+            <xsl:value-of select="./ns1:MDR"></xsl:value-of>
+            <xsl:value-of select="./ns1:TrxType"></xsl:value-of>
+            <xsl:value-of select="./ns1:AuthCode"></xsl:value-of>
+            <xsl:value-of select="./ns1:MID"></xsl:value-of>
+            <xsl:value-of select="./ns1:TID"></xsl:value-of>
+          </ns1:tag61>
+          <ns1:tag86>
+            <xsl:value-of select="./ns1:MerchantName"></xsl:value-of>
+            <xsl:value-of select="';'"></xsl:value-of>
+            <xsl:value-of select="./ns1:AuthCode"></xsl:value-of>
+            <xsl:value-of select="./ns1:CardNo"></xsl:value-of>
+            <xsl:value-of select="';'"></xsl:value-of>
+            <xsl:value-of select="./ns1:Narrative"></xsl:value-of>
+          </ns1:tag86>
+        </ns1:MT940>
+      </xsl:for-each>
+    </ns1:csv2MT-Conversion>
+  </xsl:template>
+</xsl:stylesheet>

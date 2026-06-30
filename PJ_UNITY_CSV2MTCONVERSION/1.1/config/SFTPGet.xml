@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrGatewayConfigurations>
+    <BCConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_442" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.bcdk.BCDKConfigurationInfo"> 
+  <void property="JCAAdapterConfig"> 
+   <string>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ESBAdapterConfigurations&gt;
+    &lt;ConnectionLess&gt;false&lt;/ConnectionLess&gt;
+    &lt;isConfigurationRequired&gt;true&lt;/isConfigurationRequired&gt;
+    &lt;isLicensed&gt;true&lt;/isLicensed&gt;
+    &lt;Inbound&gt;false&lt;/Inbound&gt;
+    &lt;AdapterInstanceProperties&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ESBAdapterInstanceProperties&quot;&gt; 
+  &lt;void property=&quot;GUID&quot;&gt; 
+   &lt;string&gt;FTPGet&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;appName&quot;&gt; 
+   &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;appVersion&quot;&gt; 
+   &lt;string&gt;1_0&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;domain&quot;&gt; 
+   &lt;string&gt;BCConfigPropertySheet&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;instanceName&quot;&gt; 
+   &lt;string&gt;FTPGet1&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;logCategories&quot;&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;FTPInteraction&lt;/string&gt; 
+    &lt;object class=&quot;fiorano.esb.adapter.cfg.LogCategory&quot;&gt; 
+     &lt;void property=&quot;loggerDescription&quot;&gt; 
+      &lt;string&gt;FTPInteraction&lt;/string&gt; 
+     &lt;/void&gt; 
+     &lt;void property=&quot;loggerDisplayName&quot;&gt; 
+      &lt;string&gt;FTPInteraction&lt;/string&gt; 
+     &lt;/void&gt; 
+     &lt;void property=&quot;loggerLevel&quot;&gt; 
+      &lt;string&gt;SEVERE&lt;/string&gt; 
+     &lt;/void&gt; 
+     &lt;void property=&quot;loggerName&quot;&gt; 
+      &lt;string&gt;com.fiorano.adapter.jca.ftp.cci.FTPInteraction&lt;/string&gt; 
+     &lt;/void&gt; 
+    &lt;/object&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/AdapterInstanceProperties&gt;
+    &lt;ConfigurationObjects&gt;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; 
+  &lt;void property=&quot;beanClassName&quot;&gt; 
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;beanObject&quot;&gt; 
+   &lt;void property=&quot;FTPClientConfiguration&quot;&gt; 
+    &lt;void property=&quot;currentDir&quot;&gt; 
+     &lt;string&gt;&lt;/string&gt; 
+    &lt;/void&gt; 
+    &lt;void property=&quot;ftpConnectionConfig&quot;&gt; 
+     &lt;void property=&quot;configName&quot;&gt; 
+      &lt;string&gt;SFTP_PJ_UNITY&lt;/string&gt; 
+     &lt;/void&gt; 
+    &lt;/void&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;JNDIName&quot;&gt; 
+    &lt;string&gt;FTPGet&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;configuredVersion&quot;&gt; 
+    &lt;int&gt;1100&lt;/int&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;connectionPoolAttributes&quot;&gt; 
+    &lt;void property=&quot;enableConnectionPooling&quot;&gt; 
+     &lt;boolean&gt;false&lt;/boolean&gt; 
+    &lt;/void&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;fileExtensions&quot;&gt; 
+    &lt;string&gt;.rar, .Z, .zip, .jar, .tmp, .pgp, .exe, .gz, .temp, .dat&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;guid&quot;&gt; 
+    &lt;string&gt;FTPGet&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;id&quot;&gt; 
+    &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION__1_0__FTPGet1&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;proxyConfiguration&quot;&gt; 
+    &lt;void property=&quot;password&quot; isEncrypted=&quot;true&quot;&gt; 
+     &lt;string&gt;&lt;/string&gt; 
+    &lt;/void&gt; 
+    &lt;void property=&quot;proxyHost&quot;&gt; 
+     &lt;string&gt;&lt;/string&gt; 
+    &lt;/void&gt; 
+    &lt;void property=&quot;username&quot;&gt; 
+     &lt;string&gt;&lt;/string&gt; 
+    &lt;/void&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;configParams&quot;&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsReconnection&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;description&quot;&gt; 
+   &lt;string&gt;FTP Connection&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;icon&quot;&gt; 
+   &lt;string&gt;ftpconnection.png&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;implClassName&quot;&gt; 
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;name&quot;&gt; 
+   &lt;string&gt;FTP&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;type&quot;&gt; 
+   &lt;string&gt;javax.resource.spi.ManagedConnectionFactory&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/ConfigurationObject&gt;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; 
+  &lt;void property=&quot;beanClassName&quot;&gt; 
+   &lt;class&gt;fiorano.esb.adapter.jca.cci.ESBConnectionSpec&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;beanObject&quot;&gt; 
+   &lt;void property=&quot;MCFClassName&quot;&gt; 
+    &lt;string&gt;com.fiorano.adapter.jca.ftp.spi.outbound.FTPManagedConnectionFactory&lt;/string&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;category&quot;&gt; 
+   &lt;string&gt;Bridges&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;configParams&quot;&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsReconnection&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsScheduling&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;enableScheduling&lt;/string&gt; 
+    &lt;boolean&gt;false&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsStudio&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;description&quot;&gt; 
+   &lt;string&gt;The FTPPut service is used to upload file to the FTPServer&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;icon&quot;&gt; 
+   &lt;string&gt;ftpput.png&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;implClassName&quot;&gt; 
+   &lt;class&gt;fiorano.esb.adapter.jca.cci.ESBConnectionSpec&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;name&quot;&gt; 
+   &lt;string&gt;FTPPut&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;type&quot;&gt; 
+   &lt;string&gt;javax.resource.cci.ConnectionSpec&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/ConfigurationObject&gt;
+        &lt;ConfigurationObject&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.adapter.cfg.ConfigurationObject&quot;&gt; 
+  &lt;void property=&quot;beanClassName&quot;&gt; 
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.cci.get.FTPGetInteractionSpec&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;beanObject&quot;&gt; 
+   &lt;void property=&quot;FTPGetParentDir&quot;&gt; 
+    &lt;string&gt;/Fiorano/LOCAL/PJ_UNITY&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;allowFilePatternsInRequest&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;appendCounter&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;appendTargetFileName&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;checkFileLocks&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;closeAfterEachRequest&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;collisionAction&quot;&gt; 
+    &lt;string&gt;RENAME&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;configuredVersion&quot;&gt; 
+    &lt;int&gt;1300&lt;/int&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;deleteAfterTransfer&quot;&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;errorActionsMap&quot;&gt; 
+    &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorActionsMap&quot;&gt; 
+     &lt;void property=&quot;errorActionsMap&quot;&gt; 
+      &lt;void method=&quot;put&quot;&gt; 
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; 
+        &lt;void property=&quot;errorID&quot;&gt; 
+         &lt;int&gt;2&lt;/int&gt; 
+        &lt;/void&gt; 
+       &lt;/object&gt; 
+       &lt;object class=&quot;java.util.ArrayList&quot;&gt; 
+        &lt;void method=&quot;add&quot;&gt; 
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; 
+          &lt;void property=&quot;active&quot;&gt; 
+           &lt;boolean&gt;true&lt;/boolean&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;errorActionID&quot;&gt; 
+           &lt;int&gt;4&lt;/int&gt; 
+          &lt;/void&gt; 
+         &lt;/object&gt; 
+        &lt;/void&gt; 
+        &lt;void method=&quot;add&quot;&gt; 
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.RetryErrorAction&quot;&gt; 
+          &lt;void property=&quot;active&quot;&gt; 
+           &lt;boolean&gt;true&lt;/boolean&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;errorActionID&quot;&gt; 
+           &lt;int&gt;1&lt;/int&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;noOfRetries&quot;&gt; 
+           &lt;int&gt;3&lt;/int&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;repeatInterval&quot;&gt; 
+           &lt;long&gt;5000&lt;/long&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;sendErrorAfterTries&quot;&gt; 
+           &lt;int&gt;3&lt;/int&gt; 
+          &lt;/void&gt; 
+         &lt;/object&gt; 
+        &lt;/void&gt; 
+        &lt;void method=&quot;add&quot;&gt; 
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; 
+          &lt;void property=&quot;errorActionID&quot;&gt; 
+           &lt;int&gt;3&lt;/int&gt; 
+          &lt;/void&gt; 
+         &lt;/object&gt; 
+        &lt;/void&gt; 
+       &lt;/object&gt; 
+      &lt;/void&gt; 
+      &lt;void method=&quot;put&quot;&gt; 
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; 
+        &lt;void property=&quot;errorID&quot;&gt; 
+         &lt;int&gt;1&lt;/int&gt; 
+        &lt;/void&gt; 
+       &lt;/object&gt; 
+       &lt;object class=&quot;java.util.ArrayList&quot;&gt; 
+        &lt;void method=&quot;add&quot;&gt; 
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.ErrorAction&quot;&gt; 
+          &lt;void property=&quot;active&quot;&gt; 
+           &lt;boolean&gt;true&lt;/boolean&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;errorActionID&quot;&gt; 
+           &lt;int&gt;4&lt;/int&gt; 
+          &lt;/void&gt; 
+         &lt;/object&gt; 
+        &lt;/void&gt; 
+        &lt;void method=&quot;add&quot;&gt; 
+         &lt;object class=&quot;fiorano.esb.adapter.jca.error.RetryErrorAction&quot;&gt; 
+          &lt;void property=&quot;active&quot;&gt; 
+           &lt;boolean&gt;true&lt;/boolean&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;noOfRetries&quot;&gt; 
+           &lt;int&gt;3&lt;/int&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;repeatInterval&quot;&gt; 
+           &lt;long&gt;50000&lt;/long&gt; 
+          &lt;/void&gt; 
+          &lt;void property=&quot;sendErrorAfterTries&quot;&gt; 
+           &lt;int&gt;3&lt;/int&gt; 
+          &lt;/void&gt; 
+         &lt;/object&gt; 
+        &lt;/void&gt; 
+       &lt;/object&gt; 
+      &lt;/void&gt; 
+      &lt;void method=&quot;put&quot;&gt; 
+       &lt;object class=&quot;fiorano.esb.adapter.jca.error.Error&quot;&gt; 
+        &lt;void property=&quot;errorID&quot;&gt; 
+         &lt;int&gt;0&lt;/int&gt; 
+        &lt;/void&gt; 
+       &lt;/object&gt; 
+       &lt;object class=&quot;java.util.ArrayList&quot;/&gt; 
+      &lt;/void&gt; 
+     &lt;/void&gt; 
+    &lt;/object&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;ftpServiceConfiguration&quot;&gt; 
+    &lt;void property=&quot;autoCreateTargetDir&quot;&gt; 
+     &lt;boolean&gt;true&lt;/boolean&gt; 
+    &lt;/void&gt; 
+    &lt;void property=&quot;ftpTargetConfig&quot;&gt; 
+     &lt;void property=&quot;appendDateTimeFormatPostfix&quot;&gt; 
+      &lt;string&gt;MMddyy&lt;/string&gt; 
+     &lt;/void&gt; 
+     &lt;void property=&quot;targetDirectory&quot;&gt; 
+      &lt;string&gt;CSV&lt;/string&gt; 
+     &lt;/void&gt; 
+     &lt;void property=&quot;tempTargetDirectory&quot;&gt; 
+      &lt;string&gt;TEMP&lt;/string&gt; 
+     &lt;/void&gt; 
+    &lt;/void&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;guid&quot;&gt; 
+    &lt;string&gt;FTPGet&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;id&quot;&gt; 
+    &lt;string&gt;PJ_UNITY_CSV2MTCONVERSION__1_0__FTPGet1&lt;/string&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;overwriteTargetFile&quot;&gt; 
+    &lt;boolean&gt;false&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void property=&quot;targetNamespace&quot;&gt; 
+    &lt;string&gt;http://www.fiorano.com/fesb/activity/FTPGet1&lt;/string&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;category&quot;&gt; 
+   &lt;string&gt;Bridges&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;configParams&quot;&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsReconnection&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsScheduling&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;enableScheduling&lt;/string&gt; 
+    &lt;boolean&gt;false&lt;/boolean&gt; 
+   &lt;/void&gt; 
+   &lt;void method=&quot;put&quot;&gt; 
+    &lt;string&gt;supportsStudio&lt;/string&gt; 
+    &lt;boolean&gt;true&lt;/boolean&gt; 
+   &lt;/void&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;description&quot;&gt; 
+   &lt;string&gt;The FTPGet service is used to download file from the FTPServer&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;icon&quot;&gt; 
+   &lt;string&gt;ftpget.png&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;implClassName&quot;&gt; 
+   &lt;class&gt;com.fiorano.adapter.jca.ftp.cci.get.FTPGetInteractionSpec&lt;/class&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;name&quot;&gt; 
+   &lt;string&gt;FTPGet&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;type&quot;&gt; 
+   &lt;string&gt;javax.resource.cci.InteractionSpec&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/ConfigurationObject&gt;
+    &lt;/ConfigurationObjects&gt;
+    &lt;InputRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; 
+  &lt;void property=&quot;rootElementName&quot;&gt; 
+   &lt;string&gt;FTPRequest&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;structure&quot;&gt; 
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot;?&amp;gt;
+&amp;lt;xsd:schema xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot; targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/FTPGet1/Request&amp;quot; xmlns=&amp;quot;http://www.fiorano.com/fesb/activity/FTPGet1/Request&amp;quot;&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;FTPRequest&amp;quot;&amp;gt;
+        &amp;lt;xsd:complexType&amp;gt;
+            &amp;lt;xsd:sequence&amp;gt;
+            
+            &amp;lt;xsd:element name=&amp;quot;LocalDirectory&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;RemoteDirectory&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;FilePattern&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+
+            &amp;lt;xsd:element name=&amp;quot;TransferType&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot;&amp;gt;
+                &amp;lt;xsd:complexType&amp;gt;
+                    &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;
+                        &amp;lt;xsd:simpleType&amp;gt;
+                            &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;
+                                &amp;lt;xsd:enumeration value=&amp;quot;Ascii&amp;quot;/&amp;gt;
+                                &amp;lt;xsd:enumeration value=&amp;quot;Binary&amp;quot;/&amp;gt;
+                            &amp;lt;/xsd:restriction&amp;gt;
+                        &amp;lt;/xsd:simpleType&amp;gt;
+                    &amp;lt;/xsd:attribute&amp;gt;
+                &amp;lt;/xsd:complexType&amp;gt;
+            &amp;lt;/xsd:element&amp;gt;
+        
+        &amp;lt;/xsd:sequence&amp;gt;
+    &amp;lt;/xsd:complexType&amp;gt;
+&amp;lt;/xsd:element&amp;gt;
+
+
+        &amp;lt;/xsd:schema&amp;gt;
+&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;targetNamespace&quot;&gt; 
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/FTPGet1/Request&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/InputRecordDefinition&gt;
+    &lt;OutputRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; 
+  &lt;void property=&quot;rootElementName&quot;&gt; 
+   &lt;string&gt;FTPResponse&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;structure&quot;&gt; 
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot;?&amp;gt;
+&amp;lt;xsd:schema targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/FTPGet1/Response&amp;quot;  xmlns=&amp;quot;http://www.fiorano.com/fesb/activity/FTPGet1/Response&amp;quot; xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot;&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;FTPResponse&amp;quot;&amp;gt;
+        &amp;lt;xsd:complexType&amp;gt;
+            &amp;lt;xsd:sequence&amp;gt;
+                &amp;lt;xsd:element ref=&amp;quot;LocalPath&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element ref=&amp;quot;RemoteFile&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element ref=&amp;quot;TransferType&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; ref=&amp;quot;BytesTransferred&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;1&amp;quot; ref=&amp;quot;TotalBytes&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element ref=&amp;quot;ReplyCode&amp;quot;  minOccurs=&amp;quot;0&amp;quot;/&amp;gt;
+                &amp;lt;xsd:element ref=&amp;quot;ReplyText&amp;quot;  minOccurs=&amp;quot;0&amp;quot;/&amp;gt;
+            &amp;lt;/xsd:sequence&amp;gt;
+        &amp;lt;/xsd:complexType&amp;gt;
+    &amp;lt;/xsd:element&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;LocalPath&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;RemoteFile&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;TransferType&amp;quot;&amp;gt;
+        &amp;lt;xsd:complexType&amp;gt;
+            &amp;lt;xsd:attribute name=&amp;quot;value&amp;quot;&amp;gt;
+                &amp;lt;xsd:simpleType&amp;gt;
+                    &amp;lt;xsd:restriction base=&amp;quot;xsd:string&amp;quot;&amp;gt;
+                        &amp;lt;xsd:enumeration value=&amp;quot;Ascii&amp;quot;/&amp;gt;
+                        &amp;lt;xsd:enumeration value=&amp;quot;Binary&amp;quot;/&amp;gt;
+                    &amp;lt;/xsd:restriction&amp;gt;
+                &amp;lt;/xsd:simpleType&amp;gt;
+            &amp;lt;/xsd:attribute&amp;gt;
+        &amp;lt;/xsd:complexType&amp;gt;
+    &amp;lt;/xsd:element&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;BytesTransferred&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;TotalBytes&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;ReplyCode&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;ReplyText&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+&amp;lt;/xsd:schema&amp;gt;&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;targetNamespace&quot;&gt; 
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/FTPGet1/Response&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/OutputRecordDefinition&gt;
+    &lt;FaultRecordDefinition&gt;&lt;![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+&lt;java version=&quot;1.8.0_442&quot; class=&quot;java.beans.XMLDecoder&quot;&gt; 
+ &lt;object class=&quot;fiorano.esb.record.ESBRecordDefinition&quot;&gt; 
+  &lt;void property=&quot;rootElementName&quot;&gt; 
+   &lt;string&gt;Error&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;structure&quot;&gt; 
+   &lt;string&gt;&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;UTF-8&amp;quot; ?&amp;gt;
+&amp;lt;xsd:schema xmlns:xsd=&amp;quot;http://www.w3.org/2001/XMLSchema&amp;quot; targetNamespace=&amp;quot;http://www.fiorano.com/fesb/activity/fault&amp;quot; xmlns:tns=&amp;quot;http://www.fiorano.com/fesb/activity/fault&amp;quot;&amp;gt;
+    &amp;lt;xsd:element name=&amp;quot;Error&amp;quot;&amp;gt;
+       &amp;lt;xsd:complexType&amp;gt;
+          &amp;lt;xsd:sequence&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;errorCode&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;errorMessage&amp;quot; type=&amp;quot;xsd:string&amp;quot;/&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;errorDetail&amp;quot; type=&amp;quot;xsd:string&amp;quot; minOccurs=&amp;quot;0&amp;quot;/&amp;gt;
+            &amp;lt;xsd:element name=&amp;quot;data&amp;quot; type=&amp;quot;tns:data&amp;quot; minOccurs=&amp;quot;0&amp;quot;/&amp;gt;
+          &amp;lt;/xsd:sequence&amp;gt;
+       &amp;lt;/xsd:complexType&amp;gt;
+    &amp;lt;/xsd:element&amp;gt;
+    &amp;lt;xsd:complexType name=&amp;quot;data&amp;quot;&amp;gt;
+	  &amp;lt;xsd:sequence&amp;gt;
+         &amp;lt;xsd:any namespace=&amp;quot;##any&amp;quot; minOccurs=&amp;quot;0&amp;quot; maxOccurs=&amp;quot;unbounded&amp;quot; processContents=&amp;quot;lax&amp;quot;/&amp;gt;
+      &amp;lt;/xsd:sequence&amp;gt;
+    &amp;lt;/xsd:complexType&amp;gt;
+&amp;lt;/xsd:schema&amp;gt;&lt;/string&gt; 
+  &lt;/void&gt; 
+  &lt;void property=&quot;targetNamespace&quot;&gt; 
+   &lt;string&gt;http://www.fiorano.com/fesb/activity/fault&lt;/string&gt; 
+  &lt;/void&gt; 
+ &lt;/object&gt; 
+&lt;/java&gt; 
+]]&gt;&lt;/FaultRecordDefinition&gt;
+&lt;/ESBAdapterConfigurations&gt;
+</string> 
+  </void> 
+ </object> 
+</java> 
+]]></BCConfigurations>
+    <TransportConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_442" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.tr.TrConfigurationInfo"/> 
+</java> 
+]]></TransportConfigurations>
+    <ErrorConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_442" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.error.ErrorConfigurationInfo"> 
+  <void property="errorActionsMap"> 
+   <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorActionsMap"> 
+    <void property="errorActionsMap"> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>2</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>4</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.RetryErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>1</int> 
+         </void> 
+         <void property="noOfRetries"> 
+          <int>3</int> 
+         </void> 
+         <void property="repeatInterval"> 
+          <long>5000</long> 
+         </void> 
+         <void property="sendErrorAfterTries"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="errorActionID"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="errorActionID"> 
+          <int>12</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>1</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.ErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>4</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="fiorano.esb.adapter.jca.error.RetryErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="noOfRetries"> 
+          <int>3</int> 
+         </void> 
+         <void property="repeatInterval"> 
+          <long>50000</long> 
+         </void> 
+         <void property="sendErrorAfterTries"> 
+          <int>3</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="errorActionID"> 
+          <int>12</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+     <void method="put"> 
+      <object class="fiorano.esb.adapter.jca.error.Error"> 
+       <void property="errorID"> 
+        <int>0</int> 
+       </void> 
+      </object> 
+      <object class="java.util.ArrayList"> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>11</int> 
+         </void> 
+        </object> 
+       </void> 
+       <void method="add"> 
+        <object class="com.fiorano.bc.trgateway.model.dmi.error.XErrorAction"> 
+         <void property="active"> 
+          <boolean>true</boolean> 
+         </void> 
+         <void property="errorActionID"> 
+          <int>2</int> 
+         </void> 
+        </object> 
+       </void> 
+      </object> 
+     </void> 
+    </void> 
+   </object> 
+  </void> 
+ </object> 
+</java> 
+]]></ErrorConfigurations>
+    <SchedulerConfigurations><![CDATA[<?xml version="1.0" encoding="UTF-8"?> 
+<java version="1.8.0_442" class="java.beans.XMLDecoder"> 
+ <object class="com.fiorano.bc.trgateway.model.dmi.scheduler.SchedulerConfigurationInfo"> 
+  <void property="startDate"> 
+   <object class="java.util.Date"> 
+    <long>1763091708000</long> 
+   </object> 
+  </void> 
+  <void property="unit"> 
+   <string>seconds</string> 
+  </void> 
+ </object> 
+</java> 
+]]></SchedulerConfigurations>
+</TrGatewayConfigurations>

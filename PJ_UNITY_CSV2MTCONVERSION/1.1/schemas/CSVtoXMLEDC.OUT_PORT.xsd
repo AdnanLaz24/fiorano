@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="http://www.fiorano.com/fesb/activity/Text2XML1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/Text2XML1">
+   <xsd:element name="csv2MT-Conversion">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="MT940">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="AccountNo" type="xsd:string"/>
+                     <xsd:element name="Date" type="xsd:string"/>
+                     <xsd:element name="TransactionDate" type="xsd:string"/>
+                     <xsd:element name="TransactionAmount" type="xsd:string"/>
+                     <xsd:element name="MDR" type="xsd:string"/>
+                     <xsd:element name="AuthCode" type="xsd:string"/>
+                     <xsd:element name="MID" type="xsd:string"/>
+                     <xsd:element name="TID" type="xsd:string"/>
+                     <xsd:element name="MerchantName" type="xsd:string"/>
+                     <xsd:element name="CardNo" type="xsd:string"/>
+                     <xsd:element name="Narrative" type="xsd:string"/>
+                     <xsd:element name="TrxType" type="xsd:string"/>
+                     <xsd:element name="CreditDebit" type="xsd:string"/>
+                     <xsd:element name="Currency" type="xsd:string"/>
+                     <xsd:element name="SumAmmount" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>

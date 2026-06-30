@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="http://www.fiorano.com/fesb/activity/ConfigtoXML" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.fiorano.com/fesb/activity/ConfigtoXML">
+   <xsd:element name="EmptySchema">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="MT940">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="code" type="xsd:string"/>
+                     <xsd:element name="desc" type="xsd:string"/>
+                     <xsd:element name="trx_code" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>
